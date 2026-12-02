@@ -42,6 +42,7 @@ satty
 hyprpicker
 wl-clipboard
 xdg-user-dirs
+xdg-utils
 libnotify
 
 # Sound and media

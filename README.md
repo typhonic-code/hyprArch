@@ -68,7 +68,7 @@ Use one package name per line. Blank lines and lines starting with `#` are ignor
 
 The installer links desktop settings from `configs/` into `~/.config/` (or `$XDG_CONFIG_HOME`). If it replaces an existing file, it prints the backup location under `~/.local/state/hypr-arch-vm/` (or `$XDG_STATE_HOME/hypr-arch-vm/`). Keep the checkout in place so the links continue to work.
 
-Reboot with `systemctl reboot`, choose **Hyprland** in SDDM, and sign in. Look for Waybar at the top of the screen. Press **Super+A** or **Super+Space** to open Rofi, type **Kitty**, and press Enter. To open Kitty directly, press **Super+T** or **Super+Q**. **Super+Shift+Q** closes the focused window and **Super+Shift+E** exits the session.
+Reboot with `systemctl reboot`, choose **Hyprland** in SDDM, and sign in. Look for Waybar at the top of the screen. Press **Super+A** or **Super+Space** to open Rofi, type **Kitty**, and press Enter. To open Kitty directly, press **Super+T**. **Super+Q** or **Super+Shift+Q** closes the focused window and **Super+Delete** exits the session.
 
 ### Gruvbox Retro
 
@@ -115,7 +115,19 @@ Press **Super+L** or click the padlock to lock the session immediately. Hypridle
 
 Press **Super+/** or click the keyboard beside the Waybar clock to search the running session’s shortcuts by key or action. **Esc** closes the guide. It reads `hyprctl -j binds` each time, following HyDE’s shortcut hint with Rofi as the search menu. [HyDE shortcut helper](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/keybinds/hint-hyprland.py)
 
-Use **Super+Arrow** to focus a neighboring window and **Super+Shift+Arrow** to move the focused tile in that direction.
+Use **Super+Shift+E** to find a file in Rofi. **Super+Arrow** focuses a neighboring window. **Super+Shift+Arrow** resizes the focused window in 30-pixel steps. **Super+Ctrl+Shift+Arrow** moves a tiled window in that direction or nudges a floating window by 30 pixels.
+
+| Shortcut | Action |
+| --- | --- |
+| **Super+B** | Open the default web browser |
+| **Super+Tab** | List open windows in Rofi and focus the selected window |
+| **Alt+F4** | Close the focused window |
+| **Super+Alt+F4** | Force-kill the focused window |
+| **Ctrl+Alt+Delete** | Open the Waybar logout menu |
+| **Super+left/right mouse drag** | Move / resize the window |
+| **Super+Ctrl+Left/Right** | Switch to the previous / next workspace |
+| **Super+Ctrl+Alt+Left/Right** | Move the focused window to the previous / next workspace and follow it |
+| **Super+wheel up/down** | Cycle backward / forward through occupied workspaces |
 
 The workspace shortcuts below use the top number row. Keys **1–9** select workspaces 1–9, and **0** selects workspace 10.
 
@@ -125,7 +137,7 @@ The workspace shortcuts below use the top number row. Keys **1–9** select work
 | **Super+Shift+number** | Move the focused window there and follow it |
 | **Super+Alt+number** | Send the focused window there and stay on the current workspace |
 
-Try **Super+Q** to open Kitty, **Super+Shift+2** to take it to workspace 2, then **Super+1** to return. [HyDE’s upstream bindings](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/hypr/lua/key_binds.lua)
+Try **Super+T** to open Kitty, **Super+Shift+2** to take it to workspace 2, then **Super+1** to return. [HyDE’s upstream bindings](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/hypr/lua/key_binds.lua)
 
 Use **Super+Shift+S** to move the focused window to the scratchpad and follow it. Use **Super+Alt+S** to send it there and stay on your current workspace. Press **Super+S** on any workspace to show or hide the scratchpad. [HyDE’s scratchpad bindings](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.local/share/hypr/lua/key_binds.lua#L344-L350)
 

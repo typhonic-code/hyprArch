@@ -52,14 +52,22 @@ local function bind(keys, action, description)
     hl.bind(keys, action, {description = description})
 end
 
-bind("SUPER + Q", hl.dsp.exec_cmd("kitty"), "Open terminal")
+bind("SUPER + Q", hl.dsp.window.close(), "Close focused window")
 bind("SUPER + T", hl.dsp.exec_cmd("kitty"), "Open terminal")
+bind("SUPER + B", hl.dsp.exec_cmd([[gtk-launch "$(xdg-settings get default-web-browser)"]]), "Open default browser")
+bind("SUPER + Tab", hl.dsp.exec_cmd("rofi -show window"), "List open windows")
 bind("SUPER + SPACE", hl.dsp.exec_cmd([[rofi -show drun -theme "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/launcher.rasi"]]), "Open app launcher")
 bind("SUPER + A", hl.dsp.exec_cmd([[rofi -show drun -theme "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/launcher.rasi"]]), "Open app launcher")
 bind("SUPER + SHIFT + W", hl.dsp.exec_cmd([["${XDG_CONFIG_HOME:-$HOME/.config}/hypr/wallpaper.sh" pick]]), "Choose wallpaper")
 bind("SUPER + L", hl.dsp.exec_cmd([["${XDG_CONFIG_HOME:-$HOME/.config}/hypr/wallpaper.sh" lock]]), "Lock screen")
 bind("SUPER + SHIFT + Q", hl.dsp.window.close(), "Close focused window")
-bind("SUPER + SHIFT + E", hl.dsp.exit(), "Exit session")
+bind("ALT + F4", hl.dsp.window.close(), "Close focused window")
+bind("SUPER + ALT + F4", hl.dsp.window.kill(), "Force-kill focused window")
+bind("CTRL + ALT + Delete", hl.dsp.exec_cmd([["${XDG_CONFIG_HOME:-$HOME/.config}/waybar/power-menu/menu.py"]]), "Open logout menu")
+hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), {description = "Drag window", mouse = true})
+hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), {description = "Resize window", mouse = true})
+bind("SUPER + SHIFT + E", hl.dsp.exec_cmd("rofi -show recursivebrowser"), "Find a file")
+bind("SUPER + Delete", hl.dsp.exit(), "Exit session")
 
 bind("SUPER + slash", hl.dsp.exec_cmd([["${XDG_CONFIG_HOME:-$HOME/.config}/hypr/shortcut-help.py"]]), "Show keyboard shortcuts")
 bind("SUPER + SHIFT + D", hl.dsp.exec_cmd("nwg-displays"), "Open display settings")
@@ -92,10 +100,31 @@ for key, direction in pairs({XF86MonBrightnessUp = "up", XF86MonBrightnessDown =
     hl.bind(key, hl.dsp.exec_cmd(command), {description = "Brightness " .. direction, repeating = true, locked = true})
 end
 
-for key, direction in pairs({Left = "l", Right = "r", Up = "u", Down = "d"}) do
-    bind("SUPER + " .. key, hl.dsp.focus({direction = direction}), "Focus window " .. key:lower())
-    bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({direction = direction}), "Move window " .. key:lower())
+local arrows = {
+    Left = {direction = "l", x = -30, y = 0},
+    Right = {direction = "r", x = 30, y = 0},
+    Up = {direction = "u", x = 0, y = -30},
+    Down = {direction = "d", x = 0, y = 30},
+}
+for key, step in pairs(arrows) do
+    local delta = {x = step.x, y = step.y, relative = true}
+    bind("SUPER + " .. key, hl.dsp.focus({direction = step.direction}), "Focus window " .. key:lower())
+    hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.resize(delta),
+        {description = "Resize window " .. key:lower(), repeating = true})
+    hl.bind("SUPER + CTRL + SHIFT + " .. key, function()
+        local window = hl.get_active_window()
+        if window then
+            hl.dispatch(hl.dsp.window.move(window.floating and delta or {direction = step.direction}))
+        end
+    end, {description = "Move window " .. key:lower(), repeating = true})
 end
+
+bind("SUPER + CTRL + Left", hl.dsp.focus({workspace = "r-1"}), "Previous workspace")
+bind("SUPER + CTRL + Right", hl.dsp.focus({workspace = "r+1"}), "Next workspace")
+bind("SUPER + CTRL + ALT + Left", hl.dsp.window.move({workspace = "r-1"}), "Move window to previous workspace")
+bind("SUPER + CTRL + ALT + Right", hl.dsp.window.move({workspace = "r+1"}), "Move window to next workspace")
+bind("SUPER + mouse_up", hl.dsp.focus({workspace = "e-1"}), "Previous occupied workspace")
+bind("SUPER + mouse_down", hl.dsp.focus({workspace = "e+1"}), "Next occupied workspace")
 
 bind("SUPER + S", hl.dsp.workspace.toggle_special(), "Show or hide scratchpad")
 bind("SUPER + SHIFT + S", hl.dsp.window.move({workspace = "special"}), "Move window to scratchpad and follow")
