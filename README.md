@@ -1,4 +1,4 @@
-# hypr-arch-vm
+# hyprArch
 
 A personal Hyprland desktop for Arch Linux. Start with a minimal Arch install, then use this checkout to install and configure the desktop.
 
@@ -28,8 +28,8 @@ From your regular user account:
 
 ```sh
 mkdir -p ~/src
-git clone https://github.com/typhonic-code/hypr-arch-vm.git ~/src/hypr-arch-vm
-cd ~/src/hypr-arch-vm
+git clone https://github.com/typhonic-code/hyprArch.git ~/src/hyprArch
+cd ~/src/hyprArch
 ./setup.sh
 ```
 
@@ -162,7 +162,7 @@ Use the NetworkManager tray menu to join Wi-Fi or click Waybar’s network statu
 ### Update an existing checkout
 
 ```sh
-cd ~/src/hypr-arch-vm
+cd ~/src/hyprArch
 git pull --ff-only
 ./setup.sh
 ```
