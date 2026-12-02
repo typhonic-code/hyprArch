@@ -1,0 +1,9 @@
+{
+  "name": "LLM Dev Container",
+  // Keep runArgs in sync with images/devcontainer/devcontainer.json.
+  "image": "heartwoodacr.azurecr.io/devcontainer:latest",
+  "runArgs": [
+    "--security-opt=no-new-privileges",
+    "--tmpfs=/tmp:rw,exec,nosuid,nodev,mode=1777"
+  ]
+}

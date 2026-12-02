@@ -1,0 +1,86 @@
+{
+    "layer": "top",
+    "position": "top",
+    "reload_style_on_change": true,
+    "modules-left": ["group/left"],
+    "modules-center": ["group/center"],
+    "modules-right": ["group/right"],
+    "group/left": {
+        "orientation": "horizontal",
+        "modules": ["hyprland/workspaces", "wlr/taskbar"]
+    },
+    "group/center": {
+        "orientation": "horizontal",
+        "modules": ["idle_inhibitor", "clock", "custom/shortcuts", "custom/lock"]
+    },
+    "group/right": {
+        "orientation": "horizontal",
+        "modules": ["privacy", "backlight", "tray", "network", "pulseaudio", "battery", "cpu", "custom/power"]
+    },
+    "wlr/taskbar": {
+        "format": "{icon}",
+        "icon-size": 16,
+        "tooltip-format": "{title}",
+        "on-click": "activate"
+    },
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {"activated": "", "deactivated": ""},
+        "tooltip-format-activated": "Idle inhibitor on",
+        "tooltip-format-deactivated": "Idle inhibitor off"
+    },
+    "clock": {
+        "format": "{:%a %H:%M}",
+        "tooltip-format": "{:%A, %d %B %Y}\n<tt>{calendar}</tt>"
+    },
+    "custom/lock": {
+        "format": "",
+        "tooltip-format": "Lock screen (Super+L)",
+        "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/wallpaper.sh\" lock"
+    },
+    "custom/power": {
+        "format": "",
+        "tooltip-format": "Power menu · Right-click for more options",
+        "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/power-menu/menu.py\"",
+        "menu": "on-click-right",
+        "menu-file": "${XDG_CONFIG_HOME:-$HOME/.config}/waybar/power.xml",
+        "menu-actions": {
+            "lock": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/wallpaper.sh\" lock",
+            "logout": "hyprctl dispatch 'hl.dsp.exit()'",
+            "suspend": "systemctl suspend",
+            "hibernate": "systemctl hibernate",
+            "shutdown": "systemctl poweroff",
+            "reboot-now": "systemctl reboot",
+            "reboot-firmware": "systemctl reboot --firmware-setup"
+        }
+    },
+    "custom/shortcuts": {
+        "format": "",
+        "tooltip-format": "Keyboard shortcuts (Super+/)",
+        "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/shortcut-help.py\""
+    },
+    "backlight": {
+        "format": " {percent}%",
+        "on-click": "nwg-displays",
+        "on-scroll-up": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/brightness.sh\" up",
+        "on-scroll-down": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/brightness.sh\" down"
+    },
+    "tray": {"spacing": 5, "icon-size": 16},
+    "network": {
+        "format-ethernet": "",
+        "format-wifi": "",
+        "format-disconnected": "Offline",
+        "tooltip-format": "{ifname} {ipaddr}\nClick to edit connections",
+        "on-click": "nm-connection-editor"
+    },
+    "pulseaudio": {
+        "format": " {volume}%",
+        "format-muted": "󰖁",
+        "tooltip-format": "{desc}\nClick to mute · Right-click for mixer",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "pavucontrol",
+        "scroll-step": 5
+    },
+    "battery": {"format": " {capacity}%", "format-charging": " {capacity}%"},
+    "cpu": {"format": " {usage}%"}
+}

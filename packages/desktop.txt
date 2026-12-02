@@ -1,0 +1,65 @@
+hyprland
+hyprlock
+hypridle
+sddm
+qt6-declarative
+qt6-5compat
+qt6-svg
+kitty
+ttf-firacode-nerd
+waybar
+gtk3
+gtk-layer-shell
+python-gobject
+nwg-displays
+brightnessctl
+wireplumber
+pipewire-pulse
+ttf-nerd-fonts-symbols-mono
+swaybg
+rofi
+dunst
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+hyprpolkitagent
+ttf-dejavu
+noto-fonts-emoji
+
+# Application appearance
+kvantum
+kvantum-qt5
+qt6ct
+python-pyqt6
+tela-circle-icon-theme-dracula
+glib2
+dconf
+gsettings-desktop-schemas
+
+# Screenshots and color picking
+grim
+slurp
+satty
+hyprpicker
+wl-clipboard
+xdg-user-dirs
+libnotify
+
+# Sound and media
+pavucontrol
+pamixer
+playerctl
+
+# Networking and Bluetooth
+networkmanager
+network-manager-applet
+nm-connection-editor
+bluez
+bluez-utils
+blueman
+
+# File manager, archives, previews and removable media
+thunar
+ark
+unzip
+udiskie
+udisks2

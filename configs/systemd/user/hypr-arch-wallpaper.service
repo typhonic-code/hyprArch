@@ -1,0 +1,6 @@
+[Unit]
+Description=Gruvbox Retro wallpaper for Hyprland
+PartOf=graphical-session.target
+
+[Service]
+ExecStart="%E/hypr/wallpaper.sh" show

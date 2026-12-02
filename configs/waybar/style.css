@@ -1,0 +1,67 @@
+/* Gruvbox Retro palette, with the three rounded groups from Hyprdots 16. */
+@define-color bar-bg rgba(0, 0, 0, 0.1);
+@define-color main-bg #475437;
+@define-color main-fg #b5cc97;
+@define-color wb-act-bg #668f31;
+@define-color wb-act-fg #c2d89c;
+@define-color wb-hvr-bg #c6eb6f;
+
+window#waybar {
+    background: @bar-bg;
+    color: @main-fg;
+    font-family: "DejaVu Sans", "Symbols Nerd Font Mono", sans-serif;
+    font-size: 13px;
+}
+
+#left, #center, #right {
+    background: @main-bg;
+    border-radius: 10pt;
+    margin: 3px 8px;
+    padding: 0 5px;
+}
+
+#workspaces button, #taskbar button {
+    background: transparent;
+    color: @main-fg;
+    border: none;
+    border-radius: 10pt;
+    padding: 0 5px;
+    min-height: 22px;
+}
+
+#workspaces button.active, #taskbar button.active {
+    background: @wb-act-bg;
+    color: @wb-act-fg;
+}
+
+#workspaces button:hover, #taskbar button:hover {
+    background: @wb-hvr-bg;
+    color: @main-bg;
+}
+
+#idle_inhibitor, #clock, #custom-shortcuts, #custom-lock, #custom-power, #privacy, #backlight,
+#tray, #network, #pulseaudio, #battery, #cpu {
+    padding: 0 5px;
+}
+
+menu.power-menu {
+    background: #20251d;
+    border: 1px solid #596849;
+    padding: 4px;
+}
+
+menu.power-menu > menuitem {
+    background: transparent;
+    color: @main-fg;
+    padding: 5px 10px;
+}
+
+menu.power-menu > menuitem:hover {
+    background: @main-bg;
+    color: #ebdbb2;
+}
+
+menu.power-menu separator {
+    background: #596849;
+    min-height: 1px;
+}

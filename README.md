@@ -1,1 +1,170 @@
-# hyprArch
+# hypr-arch-vm
+
+A personal Hyprland desktop for Arch Linux. Start with a minimal Arch install, then use this checkout to install and configure the desktop.
+
+In virt-manager, choose **Virtio** video with **3D acceleration** and enable **OpenGL** on the display before installing Arch. GPU passthrough also provides accelerated graphics.
+
+## Phase 0 — Install Arch
+
+In `archinstall`, choose the **Minimal** profile, **NetworkManager** for networking, and **PipeWire** for audio. Create a regular user with sudo access. Enter these additional packages:
+
+```text
+git kitty nano base-devel ufw
+```
+
+After reboot, sign in at the console and run `nmcli device status`. Check that your network interface shows as connected. If you use SSH to access this machine, run `sudo ufw allow 22/tcp` before enabling the firewall. Substitute your configured TCP port if it differs and check that the command succeeds.
+
+```sh
+sudo ufw enable
+sudo systemctl enable ufw.service
+sudo ufw status
+```
+
+If connected over SSH, open a second SSH connection to verify access before closing the first.
+
+## Phase 1 — Install the desktop and personal environment
+
+From your regular user account:
+
+```sh
+mkdir -p ~/src
+git clone https://github.com/typhonic-code/hypr-arch-vm.git ~/src/hypr-arch-vm
+cd ~/src/hypr-arch-vm
+./setup.sh
+```
+
+The default run has seven numbered blocks. Run `./setup.sh --help` to see the install options.
+
+1. Upgrade Arch and install the desktop packages.
+2. Link the Gruvbox Retro configuration, backing up existing files when needed.
+3. Install the Gruvbox Retro greeter and enable SDDM for graphical login on the next boot.
+4. Enable NetworkManager and the BlueZ Bluetooth service.
+5. Install your personal applications and tools.
+6. Set Zsh as your login shell.
+7. Install the packages in your AUR list.
+
+Edit the package lists to choose what each section installs.
+
+| Package list | Contents |
+| --- | --- |
+| `packages/desktop.txt` | Hyprland, Waybar, and the packages used by the desktop config |
+| `packages/environment.txt` | Personal applications and tools from the official Arch repositories |
+| `packages/environment-aur.txt` | Visual Studio Code |
+| `packages/nvidia.txt` | CUDA, cuDNN, the Ollama CUDA backend, and the NVIDIA Container Toolkit |
+
+For an NVIDIA machine, run `./setup.sh --nvidia` to include the compute packages. Select the graphics driver separately for that machine. Regular Ollama is part of the default environment.
+
+Setup installs Zsh and sets it as the login shell for the account running the script. Sign out and back in, open Kitty, and run `echo "$SHELL"` to verify it.
+
+Kitty uses **FiraCode Nerd Font Mono** for both terminal text and prompt symbols. After setup, open a new Kitty window and run `fc-match 'FiraCode Nerd Font Mono'` to verify the font match.
+
+The configuration step links the official **Gruvbox Rainbow** preset to `~/.config/starship.toml` (or `$XDG_CONFIG_HOME/starship.toml`) and backs up an existing file before replacing it. Setup installs Starship and enables it in interactive Zsh sessions that use the default prompt. Edit `configs/starship/starship.toml` to customize the colors or modules. [Gruvbox Rainbow preset](https://starship.rs/presets/gruvbox-rainbow)
+
+If Starship is unavailable, the fallback Zsh prompt shows the last two parts of your current directory. Its prompt mark turns red when a command fails. Setup adds one source line to your interactive `.zshrc` and respects an existing custom prompt. A fresh shell gets tab completion and a persistent history of 10,000 entries.
+
+Type **`y`** to browse folders in Yazi, or **`y ~/Downloads`** to start somewhere specific. Press **`q`** to return to Zsh in the folder you were browsing. Press **`Q`** to keep your original shell directory. Open a new Zsh terminal after setup to try it. [Yazi’s shell integration](https://yazi-rs.github.io/docs/quick-start/#shell-wrapper)
+
+Use one package name per line. Blank lines and lines starting with `#` are ignored. The installer uses `--needed` to skip installed, up-to-date packages. An empty AUR list skips the AUR install entirely. With entries in the list, setup uses your existing `yay` or builds `yay-bin` with `makepkg -si` as your regular user. Respond to the package review and installation prompts. If setup stops, it prints the block name and the command to rerun after resolving the error.
+
+The installer links desktop settings from `configs/` into `~/.config/` (or `$XDG_CONFIG_HOME`). If it replaces an existing file, it prints the backup location under `~/.local/state/hypr-arch-vm/` (or `$XDG_STATE_HOME/hypr-arch-vm/`). Keep the checkout in place so the links continue to work.
+
+Reboot with `systemctl reboot`, choose **Hyprland** in SDDM, and sign in. Look for Waybar at the top of the screen. Press **Super+A** or **Super+Space** to open Rofi, type **Kitty**, and press Enter. To open Kitty directly, press **Super+T** or **Super+Q**. **Super+Shift+Q** closes the focused window and **Super+Shift+E** exits the session.
+
+### Gruvbox Retro
+
+The desktop uses HyDE’s Gruvbox Retro window borders, spacing, Waybar colors, Kitty palette, and nine wallpapers. Rofi uses the Gruvbox Retro colors, and Dunst uses the same palette for notifications. [Upstream theme and assets](https://github.com/HyDE-Project/hyde-themes/tree/a00ab7d183c877152c997fdac5d877a38dea30f1)
+
+Setup installs HyDE’s bundled `Gruvbox-Plus-Dark` icons for GTK apps including Thunar. Rofi’s app launcher uses `Tela-circle-dracula` from the official Arch Extra package `tela-circle-icon-theme-dracula`.
+
+The app launcher uses [HyDE’s Style 1 (Sideview)](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.local/share/hyde/rofi/themes/style_1.rasi) with the bundled wall.jpg. The wallpaper picker and shortcut guide keep a searchable list.
+
+Qt 6 widget apps such as Ark and Okular use qt6ct. Setup supplies Kvantum and a Gruvbox palette as defaults and respects saved qt6ct preferences.
+
+Setup also installs HyDE’s GTK 3 and GTK 4 styles in your user data directory under the name `Gruvbox-Retro-hypr-arch-vm`. It selects that theme for GTK apps such as `pavucontrol` and sets the desktop color preference to `prefer-dark` for apps that provide their own dark palette. Close and reopen the mixer after running setup. To check the active preferences, run:
+
+```sh
+gsettings get org.gnome.desktop.interface gtk-theme
+gsettings get org.gnome.desktop.interface color-scheme
+```
+
+The bundled archive comes from HyDE’s Gruvbox Retro theme. [Original GTK archive](https://github.com/HyDE-Project/hyde-themes/blob/a00ab7d183c877152c997fdac5d877a38dea30f1/Source/Gtk_GruvboxRetro.tar.gz)
+
+Press **Super+Shift+W** to browse wallpaper previews in Rofi. Press **Enter** to apply your choice or **Esc** to cancel. The first session shows `wall.jpg`. Later sessions restore your last choice with `swaybg`.
+
+### Login screen
+
+SDDM uses **Corners**, the greeter bundled by HyDE. Its clock sits at the top right, the user and password fields at the bottom right, and the session and power menus at the bottom left. This copy uses Qt 6, Gruvbox Retro colors, and the theme’s Misty Forest wallpaper. The installer copies the greeter into `/usr/share/sddm/themes/gruvbox-retro/` so it is available before anyone signs in. [HyDE’s Corners source archive](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Source/arcs/Sddm_Corners.tar.gz)
+
+To preview the installed theme from a terminal inside your desktop, run:
+
+```sh
+sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/gruvbox-retro
+```
+
+The next graphical login uses the new theme. If a previous SDDM customization still appears, check the `[Theme]` section in `/etc/sddm.conf`, which takes precedence over the installer's `/etc/sddm.conf.d/90-hypr-arch-vm.conf`.
+
+### Waybar and screen lock
+
+The fixed bar follows HyDE’s Hyprdots 16 layout. Workspaces and running apps sit on the left. The idle inhibitor, clock, and lock button sit in the center. Hover over the clock to see the full date and a calendar for the current month. The right group shows system status, including volume, network, and CPU usage. Scroll over the speaker to adjust volume or click it to mute. Battery and backlight indicators depend on the hardware exposed to the session. [Upstream layout 16](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/waybar/layouts/hyprdots/16.jsonc)
+
+The far-right power button follows HyDE layout 11 and opens the bundled Python/GTK menu, styled with HyDE’s [wlogout Style 1](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.config/wlogout/style_1.css). Left-click to open the six session actions, then single-click a tile to run it. Right-click the power button for HyDE’s compact menu with a shutdown action and reboot options. Click the empty area around the tiles or press **Esc** to dismiss the overlay. Hibernate and reboot to UEFI depend on machine support.
+
+Press **Super+L** or click the padlock to lock the session immediately. Hypridle also requests a lock before suspend or hibernation. Hyprlock displays a blurred version of the selected wallpaper. Type your account password and press **Enter** to unlock.
+
+### Window and workspace shortcuts
+
+Press **Super+/** or click the keyboard beside the Waybar clock to search the running session’s shortcuts by key or action. **Esc** closes the guide. It reads `hyprctl -j binds` each time, following HyDE’s shortcut hint with Rofi as the search menu. [HyDE shortcut helper](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/keybinds/hint-hyprland.py)
+
+Use **Super+Arrow** to focus a neighboring window and **Super+Shift+Arrow** to move the focused tile in that direction.
+
+The workspace shortcuts below use the top number row. Keys **1–9** select workspaces 1–9, and **0** selects workspace 10.
+
+| Shortcut | Action |
+| --- | --- |
+| **Super+number** | Switch to that workspace |
+| **Super+Shift+number** | Move the focused window there and follow it |
+| **Super+Alt+number** | Send the focused window there and stay on the current workspace |
+
+Try **Super+Q** to open Kitty, **Super+Shift+2** to take it to workspace 2, then **Super+1** to return. [HyDE’s upstream bindings](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/hypr/lua/key_binds.lua)
+
+Use **Super+Shift+S** to move the focused window to the scratchpad and follow it. Use **Super+Alt+S** to send it there and stay on your current workspace. Press **Super+S** on any workspace to show or hide the scratchpad. [HyDE’s scratchpad bindings](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.local/share/hypr/lua/key_binds.lua#L344-L350)
+
+### Displays and brightness
+
+Open **Displays Settings** from Rofi or press **Super+Shift+D**. Arrange the outputs, choose resolution and scale, then apply and confirm the layout. Hyprland loads the machine’s `monitors.lua` and optional `workspaces.lua` from its user config directory. You can change the layout in the VM even when it exposes only one output.
+
+On hardware with a backlight, use the brightness keys or scroll over Waybar’s sun indicator. Click the indicator to open display settings. Like HyDE, brightness uses five-point steps and finer steps near minimum. In a typical virt-manager guest, the host controls the physical backlight. [HyDE brightness helper](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/brightnesscontrol.sh)
+
+### Screenshots and colors
+
+| Shortcut | Action |
+| --- | --- |
+| **Super+P** | Drag to capture a region |
+| **Super+Ctrl+P** | Freeze the screen, then select a region |
+| **Super+Alt+P** | Capture the focused monitor |
+| **Print** | Capture all monitors |
+| **Super+Shift+Print** | Select a region and open Satty to annotate, save, or copy it |
+| **Super+Shift+P** | Pick a pixel and copy its hex color |
+
+Regular captures save a PNG in the **Screenshots** folder under your Pictures directory and copy it to the clipboard. **Esc** cancels region selection. [HyDE screenshot workflow](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/screenshot.sh)
+
+### Audio and media
+
+Right-click the Waybar speaker for **PulseAudio Volume Control** (`pavucontrol`) to route individual apps, choose outputs, and set microphone levels. Left-click toggles mute and scrolling adjusts volume. Following HyDE, **F10/F11/F12** mute, lower, and raise volume. The speaker and microphone keys also work. Playback keys control compatible media players through `playerctl`.
+
+### Network, Bluetooth, and drives
+
+Use the NetworkManager tray menu to join Wi-Fi or click Waybar’s network status to edit connections. Use **Bluetooth Manager** (Blueman) to pair devices. In virt-manager, pass a Bluetooth adapter through to the guest before pairing. Check `bluetoothctl list` for a visible controller.
+
+**Super+E** opens Thunar. Press **F3** to toggle split view and browse a different folder in each pane. Thunar is the default for opening folders. Ark handles archives. When a removable drive is attached, udiskie shows a tray menu for mounting, opening, and safely removing it. It waits for you to choose **Mount**, following HyDE’s default. A USB drive attached to the host must be passed through to appear in the guest. [HyDE session applets](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/hypr/lua/variables.lua)
+
+
+### Update an existing checkout
+
+```sh
+cd ~/src/hypr-arch-vm
+git pull --ff-only
+./setup.sh
+```
+
+Sign out and back in to load the updated desktop configuration. Edits to the linked files are edits to the checkout and can be committed there.

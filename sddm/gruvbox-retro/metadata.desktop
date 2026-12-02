@@ -1,0 +1,10 @@
+[SddmGreeterTheme]
+Name=Corners (Gruvbox Retro)
+Description=HyDE's Corners greeter with the Gruvbox Retro palette
+Website=https://github.com/aczw/sddm-theme-corners
+License=GPL-3.0
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+Theme-API=2.0
+QtVersion=6
