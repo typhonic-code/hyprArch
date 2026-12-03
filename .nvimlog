@@ -1,2 +1,0 @@
-WRN 2026-12-01T10:31:52.736 ?.2        server_start:163: Failed to start server: operation not permitted: /tmp/user/1000/nvim.2.0
-WRN 2026-12-01T10:41:13.136 ?.2        server_start:163: Failed to start server: operation not permitted: /tmp/user/1000/nvim.2.0

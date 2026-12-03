@@ -156,26 +156,18 @@ dunst_config=$config_dir/dunst/dunstrc
 if [[ ! -e $dunst_config && ! -L $dunst_config ]]; then
     touch -- "$dunst_config"
 fi
-# Remove only retired theme links created by this checkout.
-retired_configs=(
-    color-schemes/GruvboxRetro.colors
-)
-for relative in "${retired_configs[@]}"; do
-    target=$config_dir/$relative
-    if [[ $relative == color-schemes/* ]]; then
-        target=${XDG_DATA_HOME:-$HOME/.local/share}/$relative
-    fi
-    if [[ -L $target && $(readlink -- "$target") == "$repo_dir/configs/$relative" ]]; then
-        unlink -- "$target"
-    fi
-done
-old_wallpaper=$config_dir/hypr/gruvbox-retro.jpg
+# Remove only the retired color scheme link created by this checkout.
+old_colors=${XDG_DATA_HOME:-$HOME/.local/share}/color-schemes/GruvboxRetro.colors
+if [[ -L $old_colors && $(readlink -- "$old_colors") == "$repo_dir/configs/color-schemes/GruvboxRetro.colors" ]]; then
+    unlink -- "$old_colors"
+fi
 # nwg-displays backs up this file before asking the user to confirm a layout.
 # Give its first change a nonempty default to restore on cancellation.
 monitor_config=$config_dir/hypr/monitors.lua
 if [[ ! -e $monitor_config && ! -L $monitor_config ]]; then
     printf '%s\n' '-- Monitor layout managed locally by nwg-displays.' > "$monitor_config"
 fi
+old_wallpaper=$config_dir/hypr/gruvbox-retro.jpg
 if [[ -L $old_wallpaper && $(readlink -- "$old_wallpaper") == "$repo_dir/configs/hypr/gruvbox-retro.jpg" ]]; then
     unlink -- "$old_wallpaper"
 fi

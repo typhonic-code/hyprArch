@@ -99,6 +99,18 @@ The bundled archive comes from HyDE’s Gruvbox Retro theme. [Original GTK archi
 
 Press **Super+Shift+W** to browse wallpaper previews in Rofi. Press **Enter** to apply your choice or **Esc** to cancel. The first session shows `wall.jpg`. Later sessions restore your last choice with `swaybg`.
 
+### Notifications
+
+Dunst uses the calendar’s olive background and pale green text for normal notifications. Critical alerts use cream text and a red-orange border. Setup links the theme into `dunst/dunstrc.d/` and creates a base `dunstrc` when missing so Dunst loads the theme.
+
+After pulling a palette change, preview both urgency levels in your desktop session:
+
+```sh
+dunstctl reload
+notify-send -u normal -t 5000 'Normal notification' 'Olive background, green border.'
+notify-send -u critical -t 5000 'Critical notification' 'Olive background, red-orange border.'
+```
+
 ### Login screen
 
 SDDM uses **Corners**, the greeter bundled by HyDE. Its clock sits at the top right, the user and password fields at the bottom right, and the session and power menus at the bottom left. This copy uses Qt 6, Gruvbox Retro colors, and the theme’s Misty Forest wallpaper. The installer copies the greeter into `/usr/share/sddm/themes/gruvbox-retro/` so it is available before anyone signs in. [HyDE’s Corners source archive](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Source/arcs/Sddm_Corners.tar.gz)
@@ -117,7 +129,7 @@ The fixed bar follows HyDE’s Hyprdots 16 layout. Workspaces and running apps s
 
 The far-right power button follows HyDE layout 11 and opens the bundled Python/GTK menu, styled with HyDE’s [wlogout Style 1](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.config/wlogout/style_1.css). Left-click to open the six session actions, then single-click a tile to run it. Right-click the power button for HyDE’s compact menu with a shutdown action and reboot options. Click the empty area around the tiles or press **Esc** to dismiss the overlay. Hibernate and reboot to UEFI depend on machine support.
 
-Press **Super+L** or click the padlock to lock the session immediately. Hypridle also requests a lock before suspend or hibernation. Hyprlock displays a blurred version of the selected wallpaper. Type your account password and press **Enter** to unlock.
+Press **Super+L** or choose **Lock** from the Waybar power menu to lock the session immediately. Hypridle also requests a lock before suspend or hibernation. The supplied configuration has no inactivity timer. Hyprlock displays a blurred version of the selected wallpaper. Type your account password and press **Enter** to unlock.
 
 ### Window and workspace shortcuts
 
@@ -178,7 +190,6 @@ Use the NetworkManager tray menu to join Wi-Fi or click Waybar’s network statu
 
 **Super+E** opens Thunar. Press **F3** to toggle split view and browse a different folder in each pane. Thunar is the default for opening folders. Ark handles archives. When a removable drive is attached, udiskie shows a tray menu for mounting, opening, and safely removing it. It waits for you to choose **Mount**, following HyDE’s default. A USB drive attached to the host must be passed through to appear in the guest. [HyDE session applets](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/hypr/lua/variables.lua)
 
-
 ### Update an existing checkout
 
 ```sh
@@ -187,4 +198,4 @@ git pull --ff-only
 ./setup.sh
 ```
 
-Sign out and back in to load the updated desktop configuration. Edits to the linked files are edits to the checkout and can be committed there.
+For changes to an already-linked Waybar config, run `pkill -USR2 -x waybar` in the desktop session. Sign out and back in to load the full updated desktop configuration. Edits to the linked files are edits to the checkout and can be committed there.
