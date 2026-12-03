@@ -40,6 +40,7 @@ end
 hl.layer_rule({name = "retro-waybar-blur", match = {namespace = "waybar"}, blur = true})
 
 hl.on("hyprland.start", function()
+    hl.exec_cmd("hyprctl setcursor Gruvbox-Retro 20")
     hl.exec_cmd([[waybar -c "${XDG_CONFIG_HOME:-$HOME/.config}/waybar/config.jsonc"]])
     hl.exec_cmd("hypridle")
     hl.exec_cmd("nm-applet --indicator")

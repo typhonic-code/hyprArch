@@ -82,6 +82,8 @@ The desktop uses HyDE’s Gruvbox Retro window borders, spacing, Waybar colors, 
 
 Setup installs HyDE’s bundled `Gruvbox-Plus-Dark` icons for GTK apps including Thunar. Rofi’s app launcher uses `Tela-circle-dracula` from the official Arch Extra package `tela-circle-icon-theme-dracula`.
 
+Setup installs HyDE’s Capitaine Cursors (Gruvbox) in `/usr/share/icons/Gruvbox-Retro` and selects size 20 for GTK and Hyprland. Hyprland applies the cursor at login. To switch immediately after setup, run `hyprctl setcursor Gruvbox-Retro 20` in the running session. [Original cursor archive](https://github.com/HyDE-Project/hyde-themes/blob/a00ab7d183c877152c997fdac5d877a38dea30f1/Source/Cursor_Gruvbox.tar.gz)
+
 The app launcher uses [HyDE’s Style 1 (Sideview)](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.local/share/hyde/rofi/themes/style_1.rasi) with the bundled wall.jpg. The wallpaper picker and shortcut guide keep a searchable list.
 
 Qt 6 widget apps such as Ark and Okular use qt6ct. Setup supplies Kvantum and a Gruvbox palette as defaults and respects saved qt6ct preferences.

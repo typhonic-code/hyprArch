@@ -187,6 +187,11 @@ icon_dir=${XDG_DATA_HOME:-"$HOME/.local/share"}/icons
 mkdir -p -- "$icon_dir"
 tar -xzf "$repo_dir/themes/Icon_Gruvbox.tar.gz" -C "$icon_dir" \
     --no-same-owner --no-same-permissions Gruvbox-Plus-Dark
+sudo install -d -m 0755 /usr/share/icons
+sudo tar -xzf "$repo_dir/themes/Cursor_Gruvbox.tar.gz" -C /usr/share/icons \
+    --no-same-owner --no-same-permissions Gruvbox-Retro
+gsettings set org.gnome.desktop.interface cursor-theme Gruvbox-Retro
+gsettings set org.gnome.desktop.interface cursor-size 20
 gsettings set org.gnome.desktop.interface icon-theme Gruvbox-Plus-Dark
 /usr/bin/python3 "$repo_dir/scripts/qt6ct-settings.py" defaults "$config_dir"
 gio mime inode/directory thunar.desktop
