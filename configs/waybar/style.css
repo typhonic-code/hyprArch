@@ -13,6 +13,16 @@ window#waybar {
     font-size: 13px;
 }
 
+tooltip {
+    background: @main-bg;
+    border: 1px solid @wb-act-bg;
+    border-radius: 10pt;
+}
+
+tooltip label {
+    color: @wb-act-fg;
+}
+
 #left, #center, #right {
     background: @main-bg;
     border-radius: 10pt;
