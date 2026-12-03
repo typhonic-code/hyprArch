@@ -11,7 +11,7 @@
     },
     "group/center": {
         "orientation": "horizontal",
-        "modules": ["idle_inhibitor", "clock", "custom/shortcuts", "custom/lock"]
+        "modules": ["idle_inhibitor", "clock"]
     },
     "group/right": {
         "orientation": "horizontal",
@@ -33,11 +33,6 @@
         "format": "{:%a %H:%M}",
         "tooltip-format": "{:%A, %d %B %Y}\n<tt>{calendar}</tt>"
     },
-    "custom/lock": {
-        "format": "",
-        "tooltip-format": "Lock screen (Super+L)",
-        "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/wallpaper.sh\" lock"
-    },
     "custom/power": {
         "format": "",
         "tooltip-format": "Power menu · Right-click for more options",
@@ -53,11 +48,6 @@
             "reboot-now": "systemctl reboot",
             "reboot-firmware": "systemctl reboot --firmware-setup"
         }
-    },
-    "custom/shortcuts": {
-        "format": "",
-        "tooltip-format": "Keyboard shortcuts (Super+/)",
-        "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/shortcut-help.py\""
     },
     "backlight": {
         "format": " {percent}%",

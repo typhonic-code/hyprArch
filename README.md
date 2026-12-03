@@ -113,7 +113,7 @@ The next graphical login uses the new theme. If a previous SDDM customization st
 
 ### Waybar and screen lock
 
-The fixed bar follows HyDE’s Hyprdots 16 layout. Workspaces and running apps sit on the left. The idle inhibitor, clock, and lock button sit in the center. Hover over the clock to see the full date and a calendar for the current month. The right group shows system status, including volume, network, and CPU usage. Scroll over the speaker to adjust volume or click it to mute. Battery and backlight indicators depend on the hardware exposed to the session. [Upstream layout 16](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/waybar/layouts/hyprdots/16.jsonc)
+The fixed bar follows HyDE’s Hyprdots 16 layout. Workspaces and running apps sit on the left. The idle inhibitor and clock sit in the center. Hover over the clock to see the full date and a calendar for the current month. The right group shows system status, including volume, network, and CPU usage. Scroll over the speaker to adjust volume or click it to mute. Battery and backlight indicators depend on the hardware exposed to the session. [Upstream layout 16](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/waybar/layouts/hyprdots/16.jsonc)
 
 The far-right power button follows HyDE layout 11 and opens the bundled Python/GTK menu, styled with HyDE’s [wlogout Style 1](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.config/wlogout/style_1.css). Left-click to open the six session actions, then single-click a tile to run it. Right-click the power button for HyDE’s compact menu with a shutdown action and reboot options. Click the empty area around the tiles or press **Esc** to dismiss the overlay. Hibernate and reboot to UEFI depend on machine support.
 
@@ -121,7 +121,7 @@ Press **Super+L** or click the padlock to lock the session immediately. Hypridle
 
 ### Window and workspace shortcuts
 
-Press **Super+/** or click the keyboard beside the Waybar clock to search the running session’s shortcuts by key or action. **Esc** closes the guide. It reads `hyprctl -j binds` each time, following HyDE’s shortcut hint with Rofi as the search menu. [HyDE shortcut helper](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/keybinds/hint-hyprland.py)
+Press **Super+/** to search the running session’s shortcuts by key or action. **Esc** closes the guide. It reads `hyprctl -j binds` each time, following HyDE’s shortcut hint with Rofi as the search menu. [HyDE shortcut helper](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/keybinds/hint-hyprland.py)
 
 Use **Super+Shift+E** to find a file in Rofi. **Super+Arrow** focuses a neighboring window. **Super+Shift+Arrow** resizes the focused window in 30-pixel steps. **Super+Ctrl+Shift+Arrow** moves a tiled window in that direction or nudges a floating window by 30 pixels.
 
