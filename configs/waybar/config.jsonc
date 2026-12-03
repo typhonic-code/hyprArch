@@ -11,7 +11,7 @@
     },
     "group/center": {
         "orientation": "horizontal",
-        "modules": ["idle_inhibitor", "clock"]
+        "modules": ["clock"]
     },
     "group/right": {
         "orientation": "horizontal",
@@ -23,15 +23,24 @@
         "tooltip-format": "{title}",
         "on-click": "activate"
     },
-    "idle_inhibitor": {
-        "format": "{icon}",
-        "format-icons": {"activated": "", "deactivated": ""},
-        "tooltip-format-activated": "Idle inhibitor on",
-        "tooltip-format-deactivated": "Idle inhibitor off"
-    },
     "clock": {
         "format": "{:%a %H:%M}",
-        "tooltip-format": "{:%A, %d %B %Y}\n<tt>{calendar}</tt>"
+        "tooltip-format": "<span>{calendar}</span>",
+        "calendar": {
+            "mode": "month",
+            "mode-mon-col": 3,
+            "on-scroll": 1,
+            "format": {
+                "months": "<span color='#ffead3'><b>{}</b></span>",
+                "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+                "today": "<span color='#ff6699'><b>{}</b></span>"
+            }
+        },
+        "actions": {
+            "on-click-right": "mode",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
     },
     "custom/power": {
         "format": "",

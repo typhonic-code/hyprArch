@@ -39,7 +39,7 @@ window#waybar {
     color: @main-bg;
 }
 
-#idle_inhibitor, #clock, #custom-power, #privacy, #backlight,
+#clock, #custom-power, #privacy, #backlight,
 #tray, #network, #pulseaudio, #battery, #cpu {
     padding: 0 5px;
 }
