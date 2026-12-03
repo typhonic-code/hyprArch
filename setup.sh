@@ -188,13 +188,6 @@ mkdir -p -- "$icon_dir"
 tar -xzf "$repo_dir/themes/Icon_Gruvbox.tar.gz" -C "$icon_dir" \
     --no-same-owner --no-same-permissions Gruvbox-Plus-Dark
 gsettings set org.gnome.desktop.interface icon-theme Gruvbox-Plus-Dark
-cursor_theme=Gruvbox-Retro-Cursors
-cursor_dir=/usr/share/icons/$cursor_theme
-sudo install -Dm644 "$repo_dir/themes/$cursor_theme/index.theme" "$cursor_dir/index.theme"
-sudo install -d -m 0755 "$cursor_dir/cursors"
-sudo cp -d -- "$repo_dir/themes/$cursor_theme/cursors/"* "$cursor_dir/cursors/"
-gsettings set org.gnome.desktop.interface cursor-theme "$cursor_theme"
-gsettings set org.gnome.desktop.interface cursor-size 24
 /usr/bin/python3 "$repo_dir/scripts/qt6ct-settings.py" defaults "$config_dir"
 gio mime inode/directory thunar.desktop
 gsettings set org.gnome.desktop.interface gtk-theme "$gtk_theme"
