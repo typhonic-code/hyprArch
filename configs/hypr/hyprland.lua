@@ -1,9 +1,12 @@
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+hl.env("XCURSOR_THEME", "Gruvbox-Retro-Cursors")
+hl.env("XCURSOR_SIZE", "24")
 
 local active = {colors = {"rgba(90ceaaff)", "rgba(ecd3a0ff)"}, angle = 45}
 local inactive = {colors = {"rgba(1e8b50d9)", "rgba(50b050d9)"}, angle = 45}
 
 hl.config({
+    cursor = {enable_hyprcursor = false},
     general = {
         gaps_in = 3, gaps_out = 8, border_size = 2, resize_on_border = true,
         layout = "dwindle",
@@ -45,7 +48,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("nm-applet --indicator")
     hl.exec_cmd("blueman-applet")
     hl.exec_cmd("udiskie --no-automount --smart-tray --appindicator --file-manager thunar")
-    hl.exec_cmd("dbus-update-activation-environment --systemd QT_QPA_PLATFORMTHEME WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE && systemctl --user start hyprpolkitagent.service hypr-arch-wallpaper.service")
+    hl.exec_cmd("dbus-update-activation-environment --systemd XCURSOR_THEME XCURSOR_SIZE QT_QPA_PLATFORMTHEME WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE && systemctl --user start hyprpolkitagent.service hypr-arch-wallpaper.service")
 end)
 
 local function bind(keys, action, description)
