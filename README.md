@@ -33,7 +33,7 @@ cd ~/src/hyprArch
 ./setup.sh
 ```
 
-The default run has seven numbered blocks. Run `./setup.sh --help` to see the install options.
+The default run has eight numbered blocks. Run `./setup.sh --help` to see the install options.
 
 1. Upgrade Arch and install the desktop packages.
 2. Link the Gruvbox Retro configuration, backing up existing files when needed.
@@ -42,6 +42,7 @@ The default run has seven numbered blocks. Run `./setup.sh --help` to see the in
 5. Install your personal applications and tools.
 6. Set Zsh as your login shell.
 7. Install the packages in your AUR list.
+8. Install KVM virtualization tools, enable libvirt, and start its default NAT network.
 
 Edit the package lists to choose what each section installs.
 
@@ -50,9 +51,14 @@ Edit the package lists to choose what each section installs.
 | `packages/desktop.txt` | Hyprland, Waybar, and the packages used by the desktop config |
 | `packages/environment.txt` | Personal applications and tools from the official Arch repositories |
 | `packages/environment-aur.txt` | Visual Studio Code |
+| `packages/kvm.txt` | QEMU desktop, libvirt, Virtual Machine Manager, guest firmware, TPM emulation, and networking tools |
 | `packages/nvidia.txt` | CUDA, cuDNN, the Ollama CUDA backend, and the NVIDIA Container Toolkit |
 
 For an NVIDIA machine, run `./setup.sh --nvidia` to include the compute packages. Select the graphics driver separately for that machine. Regular Ollama is part of the default environment.
+
+After reboot, open **Virtual Machine Manager** and use its **QEMU/KVM** system connection. Setup adds your desktop account to the `libvirt` group so it can manage system VMs. Run `virsh -c qemu:///system net-list --all` to check that the `default` network is active with autostart enabled. Guests on this network use NAT for outbound access.
+
+Run `sudo virt-host-validate qemu` to check host support. If this Arch installation is itself a VM, the outer hypervisor must expose hardware virtualization for KVM acceleration. [ArchWiki KVM](https://wiki.archlinux.org/title/KVM) · [ArchWiki libvirt](https://wiki.archlinux.org/title/Libvirt)
 
 Setup installs Zsh and sets it as the login shell for the account running the script. Sign out and back in, open Kitty, and run `echo "$SHELL"` to verify it.
 

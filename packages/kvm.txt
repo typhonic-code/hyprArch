@@ -1,0 +1,11 @@
+# Virtualization and networking
+qemu-desktop
+libvirt
+edk2-ovmf
+swtpm
+iptables-nft
+virt-manager
+virt-viewer
+dnsmasq
+vde2
+openbsd-netcat

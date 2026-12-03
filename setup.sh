@@ -4,7 +4,7 @@ set -euo pipefail
 with_nvidia=false
 if (( $# == 1 )) && [[ $1 == --help || $1 == -h ]]; then
     printf '%s\n' 'Usage: ./setup.sh [--nvidia]' \
-        'Installs the Hyprland desktop and personal environment for the current user.' \
+        'Installs the Hyprland desktop, personal environment, and KVM virtualization tools.' \
         '  --nvidia  Also install CUDA, cuDNN, the Ollama CUDA backend, and the NVIDIA Container Toolkit.'
     exit 0
 elif (( $# == 1 )) && [[ $1 == --nvidia ]]; then
@@ -26,9 +26,9 @@ backup_dir=
 step_number=0
 current_step="Starting setup"
 retry_command="./setup.sh"
-step_count=7
+step_count=8
 if [[ $with_nvidia == true ]]; then
-    step_count=8
+    step_count=9
     retry_command+=" --nvidia"
 fi
 
@@ -235,6 +235,24 @@ fi
 
 step "AUR packages" "Installing the environment's AUR packages with yay."
 install_list packages/environment-aur.txt yay -S
+
+step "KVM virtualization" "Installing QEMU and configuring the system libvirt connection and default NAT network."
+install_list packages/kvm.txt sudo pacman -S
+sudo systemctl enable --now libvirtd.service
+sudo usermod -aG libvirt "$desktop_user"
+virsh_system=(sudo virsh --connect qemu:///system)
+networks=$("${virsh_system[@]}" net-list --all --name)
+if ! grep -Fxq default <<< "$networks"; then
+    "${virsh_system[@]}" net-define /usr/share/libvirt/networks/default.xml
+fi
+"${virsh_system[@]}" net-autostart default
+active_networks=$("${virsh_system[@]}" net-list --name)
+if ! grep -Fxq default <<< "$active_networks"; then
+    "${virsh_system[@]}" net-start default
+fi
+if [[ ! -c /dev/kvm ]]; then
+    echo "KVM acceleration is unavailable. Check virtualization in firmware or nested virtualization on the outer host."
+fi
 
 if [[ $with_nvidia == true ]]; then
     step "NVIDIA compute" "Installing CUDA, cuDNN, the Ollama CUDA backend, and the NVIDIA Container Toolkit."

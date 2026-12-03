@@ -68,14 +68,6 @@ sof-firmware
 alsa-utils
 pipewire-alsa
 
-# Virtualization and networking
-qemu-base
-virt-manager
-virt-viewer
-dnsmasq
-vde2
-openbsd-netcat
-
 # Wayland utilities
 ydotool
 wtype
