@@ -80,7 +80,7 @@ Reboot with `systemctl reboot`, choose **Hyprland** in SDDM, and sign in. Look f
 
 The desktop uses HyDE’s Gruvbox Retro window borders, spacing, Waybar colors, Kitty palette, and nine wallpapers. Rofi uses the Gruvbox Retro colors, and Dunst uses the same palette for notifications. [Upstream theme and assets](https://github.com/HyDE-Project/hyde-themes/tree/a00ab7d183c877152c997fdac5d877a38dea30f1)
 
-Setup installs the bundled Gruvbox Retro arrow for Hyprland, GTK, XWayland, and SDDM. Its charcoal fill and cream outline match the desktop palette. The default size is 24 pixels. Text, resize, and other cursor shapes come from Adwaita, which GTK already installs.
+Setup installs the bundled Gruvbox Retro arrow for Hyprland, GTK, XWayland, and SDDM. Its gold fill and charcoal outline match the desktop palette. The default size is 24 pixels. Text, resize, and other cursor shapes come from Adwaita, which GTK already installs.
 
 Setup installs HyDE’s bundled `Gruvbox-Plus-Dark` icons for GTK apps including Thunar. Rofi’s app launcher uses `Tela-circle-dracula` from the official Arch Extra package `tela-circle-icon-theme-dracula`.
 
