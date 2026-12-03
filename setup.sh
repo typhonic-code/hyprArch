@@ -151,6 +151,11 @@ for relative in "${configs[@]}"; do
     linked=$((linked + 1))
 done
 printf '  Linked %d files. %d already in place.\n' "$linked" "$((${#configs[@]} - linked))"
+# Dunst discovers dunstrc.d only beside the base dunstrc it selects.
+dunst_config=$config_dir/dunst/dunstrc
+if [[ ! -e $dunst_config && ! -L $dunst_config ]]; then
+    touch -- "$dunst_config"
+fi
 # Remove only retired theme links created by this checkout.
 retired_configs=(
     color-schemes/GruvboxRetro.colors
