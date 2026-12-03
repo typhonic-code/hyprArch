@@ -25,7 +25,7 @@
     },
     "clock": {
         "format": "{:%a %H:%M}",
-        "tooltip-format": "<span>{calendar}</span>",
+        "tooltip-format": "<tt>{calendar}</tt>",
         "calendar": {
             "mode": "month",
             "mode-mon-col": 3,
