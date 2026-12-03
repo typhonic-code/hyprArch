@@ -250,6 +250,21 @@ active_networks=$("${virsh_system[@]}" net-list --name)
 if ! grep -Fxq default <<< "$active_networks"; then
     "${virsh_system[@]}" net-start default
 fi
+# Read the live definition because an existing default network can use a custom bridge.
+nat_bridge=$("${virsh_system[@]}" net-dumpxml default | python3 -c '
+import sys
+import xml.etree.ElementTree as ET
+
+network = ET.parse(sys.stdin)
+if network.find("./forward[@mode=\"nat\"]") is not None:
+    print(network.find("bridge").attrib["name"])
+')
+if [[ -n $nat_bridge ]] && command -v ufw >/dev/null; then
+    sudo ufw allow in on "$nat_bridge" proto udp from 0.0.0.0/0 port 68 to any port 67
+    sudo ufw allow in on "$nat_bridge" proto udp from 0.0.0.0/0 to any port 53
+    sudo ufw allow in on "$nat_bridge" proto tcp from 0.0.0.0/0 to any port 53
+    sudo ufw route allow in on "$nat_bridge" from 0.0.0.0/0
+fi
 if [[ ! -c /dev/kvm ]]; then
     echo "KVM acceleration is unavailable. Check virtualization in firmware or nested virtualization on the outer host."
 fi

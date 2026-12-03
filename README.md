@@ -56,7 +56,7 @@ Edit the package lists to choose what each section installs.
 
 For an NVIDIA machine, run `./setup.sh --nvidia` to include the compute packages. Select the graphics driver separately for that machine. Regular Ollama is part of the default environment.
 
-After reboot, open **Virtual Machine Manager** and use its **QEMU/KVM** system connection. Setup adds your desktop account to the `libvirt` group so it can manage system VMs. Run `virsh -c qemu:///system net-list --all` to check that the `default` network is active with autostart enabled. Guests on this network use NAT for outbound access.
+After reboot, open **Virtual Machine Manager** and use its **QEMU/KVM** system connection. Setup adds your desktop account to the `libvirt` group so it can manage system VMs. Run `virsh -c qemu:///system net-list --all` to check that the `default` network is active with autostart enabled. Guests on this network use NAT for outbound access. When UFW is installed, setup allows IPv4 DHCP and DNS requests to the host on the default NAT bridge. It also allows IPv4 traffic arriving on that bridge to be forwarded to other networks. Run `sudo ufw status verbose` to see the bridge’s `ALLOW FWD` rule.
 
 Run `sudo virt-host-validate qemu` to check host support. If this Arch installation is itself a VM, the outer hypervisor must expose hardware virtualization for KVM acceleration. [ArchWiki KVM](https://wiki.archlinux.org/title/KVM) · [ArchWiki libvirt](https://wiki.archlinux.org/title/Libvirt)
 
