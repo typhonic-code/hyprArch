@@ -5,6 +5,9 @@
     "modules-left": ["group/left"],
     "modules-center": ["group/center"],
     "modules-right": ["group/right"],
+    "hyprland/workspaces": {
+        "all-outputs": false
+    },
     "group/left": {
         "orientation": "horizontal",
         "modules": ["hyprland/workspaces"]
