@@ -15,7 +15,7 @@
     },
     "group/right": {
         "orientation": "horizontal",
-        "modules": ["privacy", "backlight", "tray", "cffi/incoming-sessions", "network", "pulseaudio", "battery", "cpu", "custom/power"]
+        "modules": ["privacy", "tray", "cffi/incoming-sessions", "pulseaudio", "battery", "custom/power"]
     },
     "wlr/taskbar": {
         "format": "{icon}",
