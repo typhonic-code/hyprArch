@@ -7,7 +7,7 @@
     "modules-right": ["group/right"],
     "group/left": {
         "orientation": "horizontal",
-        "modules": ["hyprland/workspaces", "wlr/taskbar"]
+        "modules": ["hyprland/workspaces"]
     },
     "group/center": {
         "orientation": "horizontal",
