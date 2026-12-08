@@ -15,7 +15,7 @@
     },
     "group/right": {
         "orientation": "horizontal",
-        "modules": ["privacy", "backlight", "tray", "custom/incoming-sessions", "network", "pulseaudio", "battery", "cpu", "custom/power"]
+        "modules": ["privacy", "backlight", "tray", "cffi/incoming-sessions", "network", "pulseaudio", "battery", "cpu", "custom/power"]
     },
     "wlr/taskbar": {
         "format": "{icon}",
@@ -65,10 +65,8 @@
         "on-scroll-down": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/brightness.sh\" down"
     },
     "tray": {"spacing": 5, "icon-size": 16},
-    "custom/incoming-sessions": {
-        "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/incoming-sessions.py\"",
-        "return-type": "json",
-        "interval": 3
+    "cffi/incoming-sessions": {
+        "module_path": "/usr/local/lib/hyprarch/waybar-incoming-eye.so"
     },
     "network": {
         "format-ethernet": "",

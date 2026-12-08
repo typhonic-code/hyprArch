@@ -161,7 +161,7 @@ Try **Super+T** to open Kitty, **Super+Shift+2** to take it to workspace 2, then
 
 Use **Super+Shift+S** to move the focused window to the scratchpad and follow it. Use **Super+Alt+S** to send it there and stay on your current workspace. Press **Super+S** on any workspace to show or hide the scratchpad. [HyDE’s scratchpad bindings](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.local/share/hypr/lua/key_binds.lua#L344-L350)
 
-The eye beside the Waybar network icon checks every three seconds for established TCP connections to local listening ports, excluding loopback peers. It turns blue when idle, red when sessions are present, and gray if socket data is unavailable. Hover to see peer and local addresses, ports, and known TCP service names.
+The eye beside the Waybar network icon turns red for unread incoming TCP activity. It checks local listening ports every second and ignores loopback peers. Hover until the tooltip opens to see the endpoints and acknowledge the activity. The eye turns blue and stays blue for those connections. A new connection turns it red again. A closed connection stays unread until you hover or restart Waybar. Gray indicates the monitor is unavailable. Very brief connections can escape detection between checks.
 
 ### Displays and brightness
 

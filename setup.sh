@@ -88,6 +88,13 @@ step "Desktop packages" "Upgrading Arch and installing the desktop packages with
 install_list packages/desktop.txt sudo pacman -Syu
 
 step "Desktop configuration" "Applying the Gruvbox Retro desktop settings in $config_dir."
+(
+    build_dir=$(mktemp -d)
+    trap 'rm -rf -- "$build_dir"' EXIT
+    cc -O2 -shared -fPIC "$repo_dir/configs/waybar/incoming-eye.c" \
+        -o "$build_dir/incoming-eye.so" $(pkg-config --cflags --libs gtk+-3.0)
+    sudo install -Dm755 "$build_dir/incoming-eye.so" /usr/local/lib/hyprarch/waybar-incoming-eye.so
+)
 configs=(
     hypr/hyprland.lua
     hypr/hyprlock.conf

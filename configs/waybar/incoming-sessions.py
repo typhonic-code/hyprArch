@@ -1,7 +1,8 @@
-"""Report established TCP peers whose local endpoint matches a listener."""
+"""Report active and recently closed TCP peers whose local endpoint matches a listener."""
 
 import ipaddress
-import json
+import select
+import time
 import socket
 import sys
 from pathlib import Path
@@ -26,7 +27,7 @@ def display(ip, port):
 
 def sessions():
     listeners = set()
-    established = []
+    connections = []
     for table in ("tcp", "tcp6"):
         try:
             rows = Path("/proc/net", table).read_text().splitlines()[1:]
@@ -39,11 +40,12 @@ def sessions():
             if state == "0A":  # LISTEN
                 ip, port = endpoint(local)
                 listeners.add((table, None if ip.is_unspecified else ip, port))
-            elif state == "01":  # ESTABLISHED
-                established.append((table, endpoint(local), endpoint(peer)))
+            elif state in ("01", "06"):  # ESTABLISHED or TIME_WAIT
+                connections.append((table, endpoint(local), endpoint(peer), state))
 
-    lines = []
-    for table, (ip, port), (peer, peer_port) in established:
+    active = []
+    recent = []
+    for table, (ip, port), (peer, peer_port), state in connections:
         if peer.is_loopback:
             continue
         if (table, ip, port) not in listeners and (table, None, port) not in listeners:
@@ -52,16 +54,50 @@ def sessions():
             service = f" ({socket.getservbyport(port, 'tcp')})"
         except OSError:
             service = ""
+        lines = active if state == "01" else recent
         lines.append(f"{display(peer, peer_port)} → {display(ip, port)}{service}")
-    return sorted(lines)
+    return sorted(active), sorted(recent)
+
+
+def monitor():
+    previous = set()
+    unread = {}
+    viewed = []
+    generation = 0
+    acknowledged = 0
+    while True:
+        try:
+            active, recent = sessions()
+            visible = set(active + recent)
+            for peer in sorted(visible - previous):
+                generation += 1
+                unread[peer] = (generation, time.strftime("%H:%M:%S"))
+            previous = visible
+            seen = [peer for peer, (number, _) in unread.items() if number <= acknowledged]
+            if seen:
+                viewed = [f"{unread.pop(peer)[1]}  {peer}" for peer in seen]
+            sections = []
+            if active:
+                sections.append("Active incoming TCP sessions\n" + "\n".join(active))
+            history = [f"{stamp}  {peer}" for peer, (_, stamp) in unread.items()]
+            if history:
+                sections.append("Unread activity\n" + "\n".join(history))
+            if viewed:
+                sections.append("Last acknowledged\n" + "\n".join(viewed))
+            tooltip = "\n\n".join(sections) or "No incoming TCP sessions"
+            state = "active" if unread else "idle"
+        except OSError as error:
+            state = "unavailable"
+            tooltip = f"Cannot read TCP sessions: {error.strerror}"
+        # One line per update. Endpoint text contains no backslash escapes.
+        print(f"{state}\t{generation}\t" + tooltip.replace("\n", r"\n"), flush=True)
+        ready, _, _ = select.select([sys.stdin], [], [], 1)
+        if ready:
+            reply = sys.stdin.readline()
+            if not reply:
+                return
+            acknowledged = int(reply)
 
 
 if __name__ == "__main__":
-    try:
-        peers = sessions()
-        state = "active" if peers else "idle"
-        tooltip = "Incoming TCP sessions\n" + "\n".join(peers) if peers else "No incoming TCP sessions"
-    except OSError as error:
-        state = "unavailable"
-        tooltip = f"Cannot read TCP sessions: {error.strerror}"
-    print(json.dumps({"text": "", "class": state, "tooltip": tooltip}))
+    monitor()
