@@ -161,11 +161,13 @@ Try **Super+T** to open Kitty, **Super+Shift+2** to take it to workspace 2, then
 
 Use **Super+Shift+S** to move the focused window to the scratchpad and follow it. Use **Super+Alt+S** to send it there and stay on your current workspace. Press **Super+S** on any workspace to show or hide the scratchpad. [HyDE’s scratchpad bindings](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.local/share/hypr/lua/key_binds.lua#L344-L350)
 
+The eye beside the Waybar network icon checks every three seconds for established TCP connections to local listening ports, excluding loopback peers. It turns blue when idle, red when sessions are present, and gray if socket data is unavailable. Hover to see peer and local addresses, ports, and known TCP service names.
+
 ### Displays and brightness
 
 Open **Displays Settings** from Rofi or press **Super+Shift+D**. Arrange the outputs, choose resolution and scale, then apply and confirm the layout. Hyprland loads the machine’s `monitors.lua` and optional `workspaces.lua` from its user config directory. You can change the layout in the VM even when it exposes only one output.
 
-On hardware with a backlight, use the brightness keys or scroll over Waybar’s sun indicator. Click the indicator to open display settings. Like HyDE, brightness uses five-point steps and finer steps near minimum. In a typical virt-manager guest, the host controls the physical backlight. [HyDE brightness helper](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/brightnesscontrol.sh)
+On hardware with a backlight, use the brightness keys or scroll over Waybar’s monitor icon next to the brightness percentage. Click the indicator to open display settings. Like HyDE, brightness uses five-point steps and finer steps near minimum. In a typical virt-manager guest, the host controls the physical backlight. [HyDE brightness helper](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/brightnesscontrol.sh)
 
 ### Screenshots and colors
 

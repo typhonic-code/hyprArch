@@ -15,7 +15,7 @@
     },
     "group/right": {
         "orientation": "horizontal",
-        "modules": ["privacy", "backlight", "tray", "network", "pulseaudio", "battery", "cpu", "custom/power"]
+        "modules": ["privacy", "backlight", "tray", "custom/incoming-sessions", "network", "pulseaudio", "battery", "cpu", "custom/power"]
     },
     "wlr/taskbar": {
         "format": "{icon}",
@@ -59,12 +59,17 @@
         }
     },
     "backlight": {
-        "format": " {percent}%",
+        "format": " {percent}%",
         "on-click": "nwg-displays",
         "on-scroll-up": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/brightness.sh\" up",
         "on-scroll-down": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/brightness.sh\" down"
     },
     "tray": {"spacing": 5, "icon-size": 16},
+    "custom/incoming-sessions": {
+        "exec": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/incoming-sessions.py\"",
+        "return-type": "json",
+        "interval": 3
+    },
     "network": {
         "format-ethernet": "",
         "format-wifi": "",
