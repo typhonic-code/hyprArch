@@ -49,7 +49,7 @@ tooltip label {
     color: @main-bg;
 }
 
-#clock, #custom-power, #privacy, #backlight,
+#clock, #custom-updates, #custom-power, #privacy, #backlight,
 #tray, #custom-incoming-sessions, #network, #pulseaudio, #battery, #cpu {
     padding: 0 5px;
 }

@@ -8,6 +8,7 @@ qt6-svg
 kitty
 ttf-firacode-nerd
 waybar
+pacman-contrib
 gtk3
 gtk-layer-shell
 python-gobject

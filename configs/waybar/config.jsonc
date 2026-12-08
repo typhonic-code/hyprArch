@@ -14,7 +14,7 @@
     },
     "group/center": {
         "orientation": "horizontal",
-        "modules": ["clock"]
+        "modules": ["clock", "custom/updates"]
     },
     "group/right": {
         "orientation": "horizontal",
@@ -25,6 +25,12 @@
         "icon-size": 16,
         "tooltip-format": "{title}",
         "on-click": "activate"
+    },
+    "custom/updates": {
+        "format": "󰚰 {}",
+        "exec": "updates=$(flock \"$XDG_RUNTIME_DIR/waybar-checkupdates.lock\" checkupdates); case $? in 0) printf \"%s\\n\" \"$updates\" | wc -l ;; 2) echo 0 ;; *) echo \"?\" ;; esac",
+        "interval": 3600,
+        "tooltip-format": "Available repository updates: {}"
     },
     "clock": {
         "format": "{:%a %H:%M}",
