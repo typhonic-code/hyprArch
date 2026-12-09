@@ -192,6 +192,22 @@ Use the NetworkManager tray menu to join Wi-Fi or click Waybar’s network statu
 
 **Super+E** opens Thunar. Press **F3** to toggle split view and browse a different folder in each pane. Thunar is the default for opening folders. Ark handles archives. When a removable drive is attached, udiskie shows a tray menu for mounting, opening, and safely removing it. It waits for you to choose **Mount**, following HyDE’s default. A USB drive attached to the host must be passed through to appear in the guest. [HyDE session applets](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/hypr/lua/variables.lua)
 
+### SSH keys in Kitty and VS Code
+
+Setup enables the GCR SSH agent for your user. After running setup, sign out of Hyprland and sign back in so apps opened from Rofi and Kitty share the agent.
+
+To import an existing key, replace the backup paths below with your own. If you already have an `id_rsa` or `id_rsa.pub` in `~/.ssh`, choose a new basename for both destination files. Skip the second copy if your backup contains only the private key.
+
+```sh
+install -d -m 700 ~/.ssh
+(umask 077; set -C; cat /path/to/backup/id_rsa > ~/.ssh/id_rsa)
+(set -C; cat /path/to/backup/id_rsa.pub > ~/.ssh/id_rsa.pub)
+```
+
+In a new Zsh terminal, run `sa` to load `~/.ssh/id_rsa` and enter its passphrase if prompted. For a different filename, run `ssh-add ~/.ssh/<key-name>` with your filename. Run `ssh-add -l` to see the loaded fingerprint.
+
+Launch VS Code from Rofi and run `ssh-add -l` in its integrated terminal. It should show the same fingerprint as Kitty. In a repository with an SSH remote that accepts the key, run **Git: Fetch** from the Command Palette to check authentication.
+
 ### Update an existing checkout
 
 ```sh

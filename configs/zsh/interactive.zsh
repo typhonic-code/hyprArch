@@ -14,6 +14,10 @@ if command -v eza >/dev/null; then
     alias lla='eza -lah'
 fi
 
+if (( ! $+aliases[sa] && ! $+functions[sa] )); then
+    alias sa='ssh-add ~/.ssh/id_rsa'
+fi
+
 if (( SAVEHIST == 0 )); then
     HISTFILE=${HISTFILE:-${ZDOTDIR:-$HOME}/.zsh_history}
     SAVEHIST=10000
