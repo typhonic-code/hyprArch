@@ -28,8 +28,7 @@
     },
     "custom/updates": {
         "format": "󰚰 {}",
-        "exec": "updates=$(flock \"$XDG_RUNTIME_DIR/waybar-checkupdates.lock\" checkupdates); case $? in 0) printf \"%s\\n\" \"$updates\" | wc -l ;; 2) echo 0 ;; *) echo \"?\" ;; esac",
-        "interval": 3600,
+        "exec": "\"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/check-updates.sh\"",
         "tooltip-format": "Available repository updates: {}"
     },
     "clock": {

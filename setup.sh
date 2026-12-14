@@ -105,6 +105,7 @@ configs=(
     hypr/shortcut-help.py
     systemd/user/hypr-arch-wallpaper.service
     waybar/config.jsonc
+    waybar/check-updates.sh
     waybar/incoming-sessions.py
     waybar/power.xml
     waybar/power-menu/menu.py
