@@ -217,3 +217,7 @@ git pull --ff-only
 ```
 
 For changes to an already-linked Waybar config, run `pkill -USR2 -x waybar` in the desktop session. Sign out and back in to load the full updated desktop configuration. Edits to the linked files are edits to the checkout and can be committed there.
+
+## Post-install tasks
+
+- [Enable clipboard sharing with an Arch VM](docs/post-install/vm-clipboard.md)

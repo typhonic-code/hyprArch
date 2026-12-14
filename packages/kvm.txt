@@ -1,5 +1,13 @@
 # Virtualization and networking
 qemu-desktop
+qemu-ui-spice-core
+qemu-chardev-spice
+qemu-audio-spice
+spice-gtk
+qemu-hw-display-virtio-vga
+qemu-hw-display-virtio-gpu
+qemu-hw-display-virtio-gpu-pci
+qemu-hw-display-qxl
 libvirt
 edk2-ovmf
 swtpm
