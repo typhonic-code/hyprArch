@@ -219,7 +219,7 @@ sudo systemctl enable --now NetworkManager.service bluetooth.service
 
 step "Environment packages" "Installing personal applications and tools with pacman."
 install_list packages/environment.txt sudo pacman -S
-systemctl --user enable --now gcr-ssh-agent.socket
+systemctl --user enable --now gcr-ssh-agent.socket gnome-keyring-daemon.socket
 
 step "Login shell" "Checking the login shell for your desktop account."
 if command -v zsh >/dev/null; then

@@ -192,9 +192,9 @@ Use the NetworkManager tray menu to join Wi-Fi or click Waybar’s network statu
 
 **Super+E** opens Thunar. Press **F3** to toggle split view and browse a different folder in each pane. Thunar is the default for opening folders. Ark handles archives. When a removable drive is attached, udiskie shows a tray menu for mounting, opening, and safely removing it. It waits for you to choose **Mount**, following HyDE’s default. A USB drive attached to the host must be passed through to appear in the guest. [HyDE session applets](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/hypr/lua/variables.lua)
 
-### SSH keys in Kitty and VS Code
+### SSH keys and desktop credentials
 
-Setup enables the GCR SSH agent for your user. After running setup, sign out of Hyprland and sign back in so apps opened from Rofi and Kitty share the agent.
+Setup enables the GCR SSH agent for Git and SSH, and the GNOME Keyring socket for applications that use the desktop Secret Service. After running setup, sign out of Hyprland and sign back in so apps opened from Rofi and Kitty share the agent.
 
 To import an existing key, replace the backup paths below with your own. If you already have an `id_rsa` or `id_rsa.pub` in `~/.ssh`, choose a new basename for both destination files. Skip the second copy if your backup contains only the private key.
 
@@ -207,6 +207,18 @@ install -d -m 700 ~/.ssh
 In a new Zsh terminal, run `sa` to load `~/.ssh/id_rsa` and enter its passphrase if prompted. For a different filename, run `ssh-add ~/.ssh/<key-name>` with your filename. Run `ssh-add -l` to see the loaded fingerprint.
 
 Launch VS Code from Rofi and run `ssh-add -l` in its integrated terminal. It should show the same fingerprint as Kitty. In a repository with an SSH remote that accepts the key, run **Git: Fetch** from the Command Palette to check authentication.
+
+Element signs in through Matrix. It manages its own session and encryption recovery. Other desktop apps, including VS Code extensions, can use the Secret Service for stored credentials. To check that the service works from your Hyprland session, round-trip a temporary entry:
+
+```sh
+printf '%s' 'keyring works' | secret-tool store --label='hyprArch keyring test' hyprarch-test desktop-login
+secret-tool lookup hyprarch-test desktop-login
+secret-tool clear hyprarch-test desktop-login
+```
+
+The lookup should print `keyring works`. If prompted to create or unlock a keyring, use **Passwords and Keys** (Seahorse) to inspect the **Login** keyring. For automatic unlock at password-based SDDM login, its password must match your login password and the SDDM PAM configuration must load `pam_gnome_keyring.so` for authentication and session startup. Check with `grep -n pam_gnome_keyring /etc/pam.d/sddm`. Autologin provides no login password to unlock the keyring.
+
+If VS Code reports that an OS keyring is unavailable even though the lookup succeeds, open **Preferences: Configure Runtime Arguments** in the Command Palette, set `"password-store": "gnome-libsecret"` in the existing JSON object, then fully quit and reopen VS Code. This applies when launching from Rofi too. To verify Element separately, sign in, fully quit it, reopen it from Rofi, and confirm the session persists. Keep your Matrix recovery key available for restoring encrypted message history.
 
 ### Update an existing checkout
 
