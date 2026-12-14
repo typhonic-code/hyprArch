@@ -221,3 +221,4 @@ For changes to an already-linked Waybar config, run `pkill -USR2 -x waybar` in t
 ## Post-install tasks
 
 - [Enable clipboard sharing with an Arch VM](docs/post-install/vm-clipboard.md)
+- [Enable Voxtype dictation on an NVIDIA laptop, with optional Bluetooth remote](docs/post-install/voxtype.md)

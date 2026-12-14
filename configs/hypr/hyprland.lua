@@ -72,6 +72,11 @@ bind("SUPER + SHIFT + E", hl.dsp.exec_cmd("rofi -show recursivebrowser"), "Find 
 bind("SUPER + Delete", hl.dsp.exit(), "Exit session")
 
 bind("SUPER + slash", hl.dsp.exec_cmd([["${XDG_CONFIG_HOME:-$HOME/.config}/hypr/shortcut-help.py"]]), "Show keyboard shortcuts")
+local voxtype_enabled = io.open(config_home .. "/voxtype/hyprland-enabled", "r")
+if voxtype_enabled then
+    voxtype_enabled:close()
+    bind("SUPER + D", hl.dsp.exec_cmd("voxtype record toggle"), "Toggle voice dictation")
+end
 bind("SUPER + SHIFT + D", hl.dsp.exec_cmd("nwg-displays"), "Open display settings")
 bind("SUPER + E", hl.dsp.exec_cmd("thunar"), "Open file manager")
 
