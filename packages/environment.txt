@@ -38,6 +38,7 @@ tmux
 yazi
 android-file-transfer
 azure-cli
+opentofu
 ollama
 
 # Desktop applications
