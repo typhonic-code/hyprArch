@@ -26,6 +26,12 @@ hl.config({
 -- nwg-displays saves these per machine, alongside this config.
 local config_home = os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")
 local hypr_dir = config_home .. "/hypr/"
+local software_cursor = io.open(hypr_dir .. "software-cursor-enabled", "r")
+if software_cursor then
+    software_cursor:close()
+    hl.config({ cursor = { no_hardware_cursors = 1 } })
+end
+
 for _, filename in ipairs({"monitors.lua", "workspaces.lua"}) do
     local path = hypr_dir .. filename
     local file = io.open(path, "r")

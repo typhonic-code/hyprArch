@@ -45,3 +45,10 @@ if (( ! $+functions[compdef] )); then
     autoload -Uz compinit
     compinit -i
 fi
+
+if [[ -f ${XDG_CONFIG_HOME:-$HOME/.config}/zsh/private.env && -r ${XDG_CONFIG_HOME:-$HOME/.config}/zsh/private.env ]]; then
+    () {
+        setopt localoptions allexport
+        source "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/private.env"
+    }
+fi
