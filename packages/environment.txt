@@ -12,6 +12,7 @@ htop
 whois
 keychain
 inetutils
+trash-cli
 
 # Network tools
 bind
