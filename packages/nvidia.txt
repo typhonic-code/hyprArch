@@ -1,4 +1,6 @@
-# NVIDIA compute packages for ./setup.sh --nvidia
+# NVIDIA driver and compute packages for ./setup.sh --nvidia
+nvidia-open
+nvidia-utils
 cuda
 cudnn
 ollama-cuda

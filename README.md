@@ -52,9 +52,9 @@ Edit the package lists to choose what each section installs.
 | `packages/environment.txt` | Personal applications and tools from the official Arch repositories |
 | `packages/environment-aur.txt` | Visual Studio Code |
 | `packages/kvm.txt` | QEMU desktop, libvirt, Virtual Machine Manager, guest firmware, TPM emulation, and networking tools |
-| `packages/nvidia.txt` | CUDA, cuDNN, the Ollama CUDA backend, and the NVIDIA Container Toolkit |
+| `packages/nvidia.txt` | `nvidia-open`, `nvidia-utils`, CUDA, cuDNN, the Ollama CUDA backend, and the NVIDIA Container Toolkit |
 
-For an NVIDIA machine, run `./setup.sh --nvidia` to include the compute packages. Select the graphics driver separately for that machine. Regular Ollama is part of the default environment.
+For a supported NVIDIA GPU running the standard Arch `linux` kernel, run `./setup.sh --nvidia` to install the open kernel modules, NVIDIA userspace utilities, and compute packages. Regular Ollama is part of the default environment.
 
 After reboot, open **Virtual Machine Manager** and use its **QEMU/KVM** system connection. Setup adds your desktop account to the `libvirt` group so it can manage system VMs. Run `virsh -c qemu:///system net-list --all` to check that the `default` network is active with autostart enabled. Guests on this network use NAT for outbound access. When UFW is installed, setup allows IPv4 DHCP and DNS requests to the host on the default NAT bridge. It also allows IPv4 traffic arriving on that bridge to be forwarded to other networks. Run `sudo ufw status verbose` to see the bridge’s `ALLOW FWD` rule.
 

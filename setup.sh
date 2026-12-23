@@ -5,7 +5,7 @@ with_nvidia=false
 if (( $# == 1 )) && [[ $1 == --help || $1 == -h ]]; then
     printf '%s\n' 'Usage: ./setup.sh [--nvidia]' \
         'Installs the Hyprland desktop, personal environment, and KVM virtualization tools.' \
-        '  --nvidia  Also install CUDA, cuDNN, the Ollama CUDA backend, and the NVIDIA Container Toolkit.'
+        '  --nvidia  Also install nvidia-open, nvidia-utils, CUDA, cuDNN, the Ollama CUDA backend, and the NVIDIA Container Toolkit.'
     exit 0
 elif (( $# == 1 )) && [[ $1 == --nvidia ]]; then
     with_nvidia=true
@@ -282,7 +282,7 @@ if [[ ! -c /dev/kvm ]]; then
 fi
 
 if [[ $with_nvidia == true ]]; then
-    step "NVIDIA compute" "Installing CUDA, cuDNN, the Ollama CUDA backend, and the NVIDIA Container Toolkit."
+    step "NVIDIA driver and compute" "Installing nvidia-open, nvidia-utils, CUDA, cuDNN, the Ollama CUDA backend, and the NVIDIA Container Toolkit."
     install_list packages/nvidia.txt sudo pacman -S
 fi
 printf '\nSetup complete. Reboot and select Hyprland in SDDM.\n'
