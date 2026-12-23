@@ -1,4 +1,4 @@
-/* Gruvbox Retro palette, with the three rounded groups from Hyprdots 16. */
+/* Gruvbox Retro palette, with Hyprdots 11 on the left and 16 elsewhere. */
 @define-color bar-bg rgba(0, 0, 0, 0.1);
 @define-color main-bg #475437;
 @define-color main-fg #b5cc97;
@@ -23,36 +23,60 @@ tooltip label {
     color: @wb-act-fg;
 }
 
-#left, #center, #right {
+#hardware, #left, #center, #right {
     background: @main-bg;
     border-radius: 10pt;
     margin: 3px 8px;
     padding: 0 5px;
 }
 
-#workspaces button, #taskbar button {
+#hardware, #left {
+    margin: 0.3em 1em;
+}
+
+#workspaces button {
     background: transparent;
     color: @main-fg;
     border: none;
     border-radius: 10pt;
-    padding: 0 5px;
+    padding: 0 0.3em;
     min-height: 22px;
 }
 
-#workspaces button.active, #taskbar button.active {
+#workspaces button.active {
+    padding: 0 1.2em;
     background: @wb-act-bg;
     color: @wb-act-fg;
 }
 
-#workspaces button:hover, #taskbar button:hover {
+#workspaces button:hover {
     background: @wb-hvr-bg;
     color: @main-bg;
 }
 
 #clock, #custom-updates, #custom-power, #privacy, #backlight,
-#tray, #custom-incoming-sessions, #network, #pulseaudio, #battery, #cpu {
+#tray, #custom-incoming-sessions, #network, #pulseaudio, #battery, #cpu, #memory, #custom-cpuinfo, #custom-gpuinfo {
     padding: 0 5px;
 }
+
+/* HyDE styles/classes/{cpuinfo,gpuinfo}.css, in five-degree steps. */
+#hardware .temp-0,
+#hardware .temp-5,
+#hardware .temp-10 { color: #4169e1; }
+#hardware .temp-15,
+#hardware .temp-20 { color: #4682b4; }
+#hardware .temp-25,
+#hardware .temp-30,
+#hardware .temp-35 { color: #87ceeb; }
+#hardware .temp-60 { color: #ffa500; }
+#hardware .temp-65 { color: #ff8c00; }
+#hardware .temp-70 { color: #ff6347; }
+#hardware .temp-75 { color: #ff471a; }
+#hardware .temp-80 { color: #d22f2f; }
+#hardware .temp-85 { color: #ad1f2f; }
+#hardware .temp-90,
+#hardware .temp-95,
+#hardware .temp-100 { color: #8b0000; }
 
 #custom-incoming-sessions.idle { color: #83c3ef; }
 #custom-incoming-sessions.active { color: #ff7970; }

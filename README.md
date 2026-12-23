@@ -127,7 +127,11 @@ The next graphical login uses the new theme. If a previous SDDM customization st
 
 ### Waybar and screen lock
 
-The fixed bar follows HyDE’s Hyprdots 16 layout. Each monitor’s bar shows only its own workspaces on the left. The update indicator beside the clock checks for Arch repository updates hourly. It shows zero when packages are current. If the check fails, it shows a question mark and retries every minute until a check succeeds. Hover over the centered clock to see the current month with today highlighted. Scroll over the clock to browse the calendar, or right-click to switch between month and year views. The right group shows system status, including volume, network, and CPU usage. Scroll over the speaker to adjust volume or click it to mute. Battery and backlight indicators depend on the hardware exposed to the session. [Upstream layout 16](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/waybar/layouts/hyprdots/16.jsonc)
+The left side adapts [HyDE’s Hyprdots 11](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.local/share/waybar/layouts/hyprdots/11.jsonc) and its [pill shapes and temperature colors](https://github.com/HyDE-Project/HyDE/tree/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.local/share/waybar/styles). The first group shows CPU usage, memory in GiB, then CPU and GPU temperatures when available. Click memory to switch to a percentage. Temperatures refresh every five seconds using Linux hardware sensors, with an optional `nvidia-smi` fallback for the GPU. The second group shows each monitor’s own workspaces and expands the active one.
+
+After updating an existing checkout, rerun `./setup.sh` to link the new temperature helper. Run `pkill -USR2 -x waybar` in Hyprland, hover over the temperatures to identify each sensor, and press **Super+2** to check the active workspace.
+
+The center and right groups retain the Hyprdots 16 styling. The update indicator beside the clock checks for Arch repository updates hourly. It shows zero when packages are current. If the check fails, it shows a question mark and retries every minute until a check succeeds. Hover over the centered clock to see the current month with today highlighted. Scroll over the clock to browse the calendar, or right-click to switch between month and year views. The right group includes the tray, incoming TCP activity, volume and power controls. Scroll over the speaker to adjust volume or click it to mute. The battery indicator depends on the hardware exposed to the session. [Upstream layout 16](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/waybar/layouts/hyprdots/16.jsonc)
 
 The far-right power button follows HyDE layout 11 and opens the bundled Python/GTK menu, styled with HyDE’s [wlogout Style 1](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.config/wlogout/style_1.css). Left-click to open the six session actions, then single-click a tile to run it. Right-click the power button for HyDE’s compact menu with a shutdown action and reboot options. Click the empty area around the tiles or press **Esc** to dismiss the overlay. Hibernate and reboot to UEFI depend on machine support.
 
@@ -163,13 +167,13 @@ Try **Super+T** to open Kitty, **Super+Shift+2** to take it to workspace 2, then
 
 Use **Super+Shift+S** to move the focused window to the scratchpad and follow it. Use **Super+Alt+S** to send it there and stay on your current workspace. Press **Super+S** on any workspace to show or hide the scratchpad. [HyDE’s scratchpad bindings](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.local/share/hypr/lua/key_binds.lua#L344-L350)
 
-The eye beside the Waybar network icon turns red for unread incoming TCP activity. It checks local listening ports every second and ignores loopback peers. Hover until the tooltip opens to see the endpoints and acknowledge the activity. The eye turns blue and stays blue for those connections. A new connection turns it red again. A closed connection stays unread until you hover or restart Waybar. Gray indicates the monitor is unavailable. Very brief connections can escape detection between checks.
+The eye beside the Waybar tray turns red for unread incoming TCP activity. It checks local listening ports every second and ignores loopback peers. Hover until the tooltip opens to see the endpoints and acknowledge the activity. The eye turns blue and stays blue for those connections. A new connection turns it red again. A closed connection stays unread until you hover or restart Waybar. Gray indicates the monitor is unavailable. Very brief connections can escape detection between checks.
 
 ### Displays and brightness
 
 Open **Displays Settings** from Rofi or press **Super+Shift+D**. Arrange the outputs, choose resolution and scale, then apply and confirm the layout. Hyprland loads the machine’s `monitors.lua` and optional `workspaces.lua` from its user config directory. You can change the layout in the VM even when it exposes only one output.
 
-On hardware with a backlight, use the brightness keys or scroll over Waybar’s monitor icon next to the brightness percentage. Click the indicator to open display settings. Like HyDE, brightness uses five-point steps and finer steps near minimum. In a typical virt-manager guest, the host controls the physical backlight. [HyDE brightness helper](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/brightnesscontrol.sh)
+On hardware with a backlight, use the brightness keys. Press **Super+Shift+D** to open display settings. Like HyDE, brightness uses five-point steps and finer steps near minimum. In a typical virt-manager guest, the host controls the physical backlight. [HyDE brightness helper](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/brightnesscontrol.sh)
 
 ### Screenshots and colors
 
@@ -190,7 +194,7 @@ Right-click the Waybar speaker for **PulseAudio Volume Control** (`pavucontrol`)
 
 ### Network, Bluetooth, and drives
 
-Use the NetworkManager tray menu to join Wi-Fi or click Waybar’s network status to edit connections. Use **Bluetooth Manager** (Blueman) to pair devices. In virt-manager, pass a Bluetooth adapter through to the guest before pairing. Check `bluetoothctl list` for a visible controller.
+Use the NetworkManager tray menu to join Wi-Fi or run `nm-connection-editor` to edit connections. Use **Bluetooth Manager** (Blueman) to pair devices. In virt-manager, pass a Bluetooth adapter through to the guest before pairing. Check `bluetoothctl list` for a visible controller.
 
 **Super+E** opens Thunar. Press **F3** to toggle split view and browse a different folder in each pane. Thunar is the default for opening folders. Ark handles archives. When a removable drive is attached, udiskie shows a tray menu for mounting, opening, and safely removing it. It waits for you to choose **Mount**, following HyDE’s default. A USB drive attached to the host must be passed through to appear in the guest. [HyDE session applets](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/share/hypr/lua/variables.lua)
 
