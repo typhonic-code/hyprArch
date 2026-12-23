@@ -1,2 +1,0 @@
-terminator
-xdg-terminal-exec

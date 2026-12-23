@@ -111,6 +111,7 @@ configs=(
     waybar/power-menu/menu.py
     waybar/style.css
     kitty/kitty.conf
+    xdg-terminals.list
     Kvantum/GruvboxRetro/GruvboxRetro.kvconfig
     Kvantum/GruvboxRetro/GruvboxRetro.svg
     Kvantum/kvantum.kvconfig

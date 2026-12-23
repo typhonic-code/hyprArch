@@ -15,7 +15,19 @@ if command -v eza >/dev/null; then
 fi
 
 if (( ! $+aliases[sa] && ! $+functions[sa] )); then
-    alias sa='ssh-add ~/.ssh/id_rsa'
+    function sa {
+        emulate -L zsh
+        local key
+        local -a keys
+        for key in ~/.ssh/id_rsa ~/.ssh/id_ed25519; do
+            [[ -f $key ]] && keys+=("$key")
+        done
+        if (( ! ${#keys} )); then
+            print -u2 'No id_rsa or id_ed25519 found in ~/.ssh'
+            return 1
+        fi
+        ssh-add "${keys[@]}" "$@"
+    }
 fi
 
 if (( SAVEHIST == 0 )); then

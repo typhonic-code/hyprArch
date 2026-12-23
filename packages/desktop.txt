@@ -6,6 +6,7 @@ qt6-declarative
 qt6-5compat
 qt6-svg
 kitty
+xdg-terminal-exec
 ttf-firacode-nerd
 waybar
 pacman-contrib

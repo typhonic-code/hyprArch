@@ -62,6 +62,8 @@ Run `sudo virt-host-validate qemu` to check host support. If this Arch installat
 
 Setup installs Zsh and sets it as the login shell for the account running the script. Sign out and back in, open Kitty, and run `echo "$SHELL"` to verify it.
 
+Setup selects Kitty for Rofi and XDG terminal requests. Run `xdg-terminal-exec` to check the default.
+
 Kitty uses **FiraCode Nerd Font Mono** for both terminal text and prompt symbols. After setup, open a new Kitty window and run `fc-match 'FiraCode Nerd Font Mono'` to verify the font match.
 
 The configuration step links the official **Gruvbox Rainbow** preset to `~/.config/starship.toml` (or `$XDG_CONFIG_HOME/starship.toml`) and backs up an existing file before replacing it. Setup installs Starship and enables it in interactive Zsh sessions that use the default prompt. Edit `configs/starship/starship.toml` to customize the colors or modules. [Gruvbox Rainbow preset](https://starship.rs/presets/gruvbox-rainbow)
@@ -204,9 +206,9 @@ install -d -m 700 ~/.ssh
 (set -C; cat /path/to/backup/id_rsa.pub > ~/.ssh/id_rsa.pub)
 ```
 
-In a new Zsh terminal, run `sa` to load `~/.ssh/id_rsa` and enter its passphrase if prompted. For a different filename, run `ssh-add ~/.ssh/<key-name>` with your filename. Run `ssh-add -l` to see the loaded fingerprint.
+In a new Zsh terminal, run `sa` to load whichever of `~/.ssh/id_rsa` and `~/.ssh/id_ed25519` exist. Enter each passphrase if prompted. For a different filename, run `ssh-add ~/.ssh/<key-name>` with your filename. Run `ssh-add -l` to see the loaded fingerprints.
 
-Launch VS Code from Rofi and run `ssh-add -l` in its integrated terminal. It should show the same fingerprint as Kitty. In a repository with an SSH remote that accepts the key, run **Git: Fetch** from the Command Palette to check authentication.
+Launch VS Code from Rofi and run `ssh-add -l` in its integrated terminal. It should show the same fingerprints as Kitty. In a repository with an SSH remote that accepts the key, run **Git: Fetch** from the Command Palette to check authentication.
 
 Element signs in through Matrix. It manages its own session and encryption recovery. Other desktop apps, including VS Code extensions, can use the Secret Service for stored credentials. To check that the service works from your Hyprland session, round-trip a temporary entry:
 
@@ -254,4 +256,4 @@ For changes to an already-linked Waybar config, run `pkill -USR2 -x waybar` in t
 - [Enable clipboard sharing with an Arch VM](docs/post-install/vm-clipboard.md)
 - [Enable Voxtype dictation on an NVIDIA laptop, with optional Bluetooth remote](docs/post-install/voxtype.md)
 - [Load private environment variables in Zsh](docs/post-install/private-env.md)
-- [Enable software cursors and prefer Terminator for XDG terminal requests](docs/post-install/cursor-terminal.md)
+- [Enable software cursors](docs/post-install/cursor-terminal.md)
