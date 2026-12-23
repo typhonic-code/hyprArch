@@ -49,7 +49,7 @@ Edit the package lists to choose what each section installs.
 | Package list | Contents |
 | --- | --- |
 | `packages/desktop.txt` | Hyprland, Waybar, and the packages used by the desktop config |
-| `packages/environment.txt` | Personal applications and tools from the official Arch repositories |
+| `packages/environment.txt` | Personal applications and tools from the official Arch repositories, including `dig` and `nslookup` for DNS lookups |
 | `packages/environment-aur.txt` | Visual Studio Code |
 | `packages/kvm.txt` | QEMU desktop, libvirt, Virtual Machine Manager, guest firmware, TPM emulation, and networking tools |
 | `packages/nvidia.txt` | `nvidia-open`, `nvidia-utils`, CUDA, cuDNN, the Ollama CUDA backend, and the NVIDIA Container Toolkit |
