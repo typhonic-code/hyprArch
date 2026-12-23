@@ -218,7 +218,25 @@ secret-tool clear hyprarch-test desktop-login
 
 The lookup should print `keyring works`. If prompted to create or unlock a keyring, use **Passwords and Keys** (Seahorse) to inspect the **Login** keyring. For automatic unlock at password-based SDDM login, its password must match your login password and the SDDM PAM configuration must load `pam_gnome_keyring.so` for authentication and session startup. Check with `grep -n pam_gnome_keyring /etc/pam.d/sddm`. Autologin provides no login password to unlock the keyring.
 
-If VS Code reports that an OS keyring is unavailable even though the lookup succeeds, open **Preferences: Configure Runtime Arguments** in the Command Palette, set `"password-store": "gnome-libsecret"` in the existing JSON object, then fully quit and reopen VS Code. This applies when launching from Rofi too. To verify Element separately, sign in, fully quit it, reopen it from Rofi, and confirm the session persists. Keep your Matrix recovery key available for restoring encrypted message history.
+#### Configure password storage for VS Code and Element after installation
+
+**VS Code.** Open the Command Palette with `Ctrl+Shift+P` and run **Preferences: Configure Runtime Arguments**. This opens `~/.vscode/argv.json`. Add the following property inside the existing object, keeping any other settings and separating properties with commas.
+
+```jsonc
+{
+    "password-store": "gnome-libsecret"
+}
+```
+
+Fully quit and reopen VS Code to apply the setting. It also applies when you launch VS Code from Rofi.
+
+**Element Desktop.** Fully quit Element, including its tray instance, then launch it with the Electron password-store switch. Use this command each time you want to launch Element with GNOME Keyring.
+
+```bash
+element-desktop --password-store=gnome-libsecret
+```
+
+To verify, sign in to Matrix, fully quit Element, then run the same command again and confirm you are still signed in. Keep your Matrix recovery key available for restoring encrypted message history.
 
 ### Update an existing checkout
 
@@ -232,6 +250,7 @@ For changes to an already-linked Waybar config, run `pkill -USR2 -x waybar` in t
 
 ## Post-install tasks
 
+- [Configure password storage for VS Code and Element](#configure-password-storage-for-vs-code-and-element-after-installation)
 - [Enable clipboard sharing with an Arch VM](docs/post-install/vm-clipboard.md)
 - [Enable Voxtype dictation on an NVIDIA laptop, with optional Bluetooth remote](docs/post-install/voxtype.md)
 - [Load private environment variables in Zsh](docs/post-install/private-env.md)
