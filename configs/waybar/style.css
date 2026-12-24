@@ -55,7 +55,7 @@ tooltip label {
 }
 
 #clock, #custom-updates, #custom-power, #privacy,
-#tray, #custom-incoming-sessions, #pulseaudio, #battery, #cpu, #memory, #custom-cpuinfo, #custom-gpuinfo {
+#tray, #bluetooth, #custom-incoming-sessions, #pulseaudio, #battery, #cpu, #memory, #custom-cpuinfo, #custom-gpuinfo {
     padding: 0 5px;
 }
 

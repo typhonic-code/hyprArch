@@ -22,7 +22,7 @@
     },
     "group/right": {
         "orientation": "horizontal",
-        "modules": ["privacy", "tray", "cffi/incoming-sessions", "pulseaudio", "battery", "custom/power"]
+        "modules": ["privacy", "tray", "bluetooth", "cffi/incoming-sessions", "pulseaudio", "battery", "custom/power"]
     },
     "cpu": {
         "interval": 10,
@@ -89,6 +89,15 @@
         }
     },
     "tray": {"spacing": 5, "icon-size": 16},
+    "bluetooth": {
+        "format": "",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱",
+        "tooltip-format": "Bluetooth: {status}\nClick to open Bluetooth Manager",
+        "tooltip-format-connected": "Bluetooth: {num_connections} connected\nClick to open Bluetooth Manager",
+        "on-click": "blueman-manager"
+    },
     "cffi/incoming-sessions": {
         "module_path": "/usr/local/lib/hyprarch/waybar-incoming-eye.so"
     },
