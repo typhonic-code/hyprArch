@@ -103,6 +103,7 @@ configs=(
     hypr/brightness.sh
     hypr/screenshot.sh
     hypr/shortcut-help.py
+    hypr/shortcuts.tsv
     systemd/user/hypr-arch-wallpaper.service
     waybar/config.jsonc
     waybar/temperature.py

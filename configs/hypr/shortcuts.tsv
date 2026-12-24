@@ -1,0 +1,82 @@
+Tool	Keys	Action	Source
+Rofi	Type	Filter the list by name or action	Default
+Rofi	Up / Down	Move through results	Default
+Rofi	Enter	Choose a result or dismiss the shortcut guide	Default
+Rofi	Esc	Close without choosing	Default
+Waybar	Click memory	Toggle memory usage between units and percent	Setup
+Waybar	Scroll clock	Browse calendar months	Setup
+Waybar	Right-click clock	Switch between month and year views	Setup
+Waybar	Scroll speaker	Adjust volume	Setup
+Waybar	Click speaker	Toggle mute	Setup
+Waybar	Right-click speaker	Open the audio mixer	Setup
+Waybar	Click Bluetooth	Open Bluetooth manager	Setup
+Waybar	Click power	Open session controls	Setup
+Waybar	Right-click power	Open the compact power menu	Setup
+Kitty	Ctrl+Shift+C	Copy selection to clipboard	Default
+Kitty	Ctrl+Shift+V	Paste from clipboard	Default
+Kitty	Ctrl+Shift+H	Browse scrollback history	Default
+Kitty	Ctrl+Shift+T	Open a new tab	Default
+Kitty	Ctrl+Shift+Left / Right	Switch to previous or next tab	Default
+Kitty	Ctrl+Shift+Enter	Open a window in the current tab	Default
+Kitty	Ctrl+Shift+L	Cycle window layouts	Default
+Kitty	Ctrl+Shift+] / [	Focus next or previous window	Default
+Kitty	Ctrl+Shift+W	Close the current window	Default
+Kitty	Ctrl+Shift+= / -	Increase or decrease font size	Default
+Kitty	Ctrl+Shift+Backspace	Reset font size	Default
+Zsh	Ctrl+Left / Ctrl+Right	Move backward or forward by word	Setup
+Zsh	Ctrl+Backspace / Ctrl+H	Delete the previous word	Setup
+Zsh	Ctrl+Delete	Delete the next word	Setup
+Zsh	Home / End	Jump to start or end of line	Setup
+Zsh	Up / Down	Search history by prefix or browse on an empty line	Setup
+Zsh	Tab / Shift+Tab	Complete or cycle forward and backward	Setup
+Zsh	Right at end of line	Accept the autosuggestion	Setup
+Zsh	Ctrl+A / Ctrl+E	Jump to start or end of line	Default
+Zsh	Ctrl+U / Ctrl+K	Erase the line or delete to the end	Default
+Zsh	Ctrl+Y	Paste the last text cut in the shell	Default
+Zsh	Ctrl+L	Clear the terminal display	Default
+Zsh	sa	Load default SSH keys into the agent	Setup
+Zsh	shortcuts [query]	Search this guide with fzf	Setup
+Fzf	Ctrl+R	Search Zsh command history	Setup
+Fzf	Ctrl+T	Find files and insert paths in Zsh	Setup
+Fzf	Alt+C	Find a directory and enter it in Zsh	Setup
+Fzf	Ctrl+N / Ctrl+P	Move down or up through results	Default
+Fzf	Esc	Cancel the search	Default
+Zoxide	z <name>	Jump to a previously visited directory	Setup
+Zoxide	zi	Choose a directory interactively with fzf	Setup
+Yazi	y [path]	Open the file manager from Zsh	Setup
+Yazi	q	Quit and change the shell directory when started with y	Setup
+Yazi	Q	Quit without changing the shell directory	Setup
+Yazi	h / l	Go to the parent or enter a directory	Default
+Yazi	j / k	Move down or up	Default
+Yazi	Enter	Open selected files	Default
+Yazi	Space	Toggle selection	Default
+Yazi	.	Toggle hidden files	Default
+Yazi	/	Find an entry by name	Default
+Yazi	y / x	Copy or cut selected files	Default
+Yazi	p	Paste files	Default
+Yazi	r	Rename an entry	Default
+Yazi	d	Move selected files to trash	Default
+Yazi	~	Open help	Default
+Tmux	Ctrl+B then c	Create a window	Default
+Tmux	Ctrl+B then n / p	Next or previous window	Default
+Tmux	Ctrl+B then %	Split into left and right panes	Default
+Tmux	Ctrl+B then "	Split into top and bottom panes	Default
+Tmux	Ctrl+B then Arrow	Focus a neighboring pane	Default
+Tmux	Ctrl+B then z	Toggle pane zoom	Default
+Tmux	Ctrl+B then [	Enter copy mode to browse scrollback	Default
+Tmux	Ctrl+B then d	Detach from the session	Default
+Tmux	tmux attach	Reattach from the shell	Default
+Tmux	Ctrl+B then ?	List key bindings	Default
+Neovim	Esc	Return to Normal mode from Insert mode	Default
+Neovim	i / a	Insert before or after the cursor	Default
+Neovim	h j k l	Move left, down, up or right	Default
+Neovim	w / b	Move ahead or back by word	Default
+Neovim	gg / G	Jump to the first or last line	Default
+Neovim	/text then Enter	Search forward for text	Default
+Neovim	n / N	Repeat search or reverse its direction	Default
+Neovim	u / Ctrl+R	Undo or redo	Default
+Neovim	yy / dd	Copy or cut the current line	Default
+Neovim	p	Paste after the cursor	Default
+Neovim	:split / :vsplit	Split horizontally or vertically	Default
+Neovim	Ctrl+W then h j k l	Focus a neighboring split by direction	Default
+Neovim	:w / :q / :wq	Save, quit or save and quit	Default

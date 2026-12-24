@@ -5,16 +5,18 @@ configuration {
     font: "FiraCode Nerd Font Mono 11";
 }
 
+@import "theme.rasi"
+
 * {
     background-color: transparent;
-    text-color: #cbced3;
+    text-color: @main-fg;
 }
 
 window {
     width: 48%;
-    background-color: #282828;
+    background-color: @main-bg;
     border: 2px;
-    border-color: #ebdbb2;
+    border-color: @main-br;
     border-radius: 8px;
 }
 
@@ -24,12 +26,12 @@ inputbar {
     spacing: 12px;
     padding: 8px;
     border: 0 0 1px 0;
-    border-color: #85a583;
+    border-color: @main-ex;
 }
-prompt { text-color: #b5cc97; }
-entry { text-color: #ebdbb2; }
+prompt { text-color: @select-fg; }
+entry { text-color: @main-br; }
 listview { lines: 7; spacing: 3px; }
 element { padding: 6px 10px; spacing: 10px; border-radius: 4px; }
-element selected { background-color: #475437; text-color: #b5cc97; }
+element selected { background-color: @select-bg; text-color: @select-fg; }
 element-icon { size: 24px; }
 element-text { text-color: inherit; vertical-align: 0.5; }

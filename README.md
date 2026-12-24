@@ -2,6 +2,8 @@
 
 A personal Hyprland desktop for Arch Linux. Start with a minimal Arch install, then use this checkout to install and configure the desktop.
 
+**[Shortcut guide](docs/shortcuts.md)** · Press **Super+/** on the desktop or type `shortcuts` in Zsh. Try `shortcuts yazi` or `shortcuts history` to start with a search.
+
 In virt-manager, choose **Virtio** video with **3D acceleration** and enable **OpenGL** on the display before installing Arch. GPU passthrough also provides accelerated graphics.
 
 ## Phase 0 — Install Arch
@@ -72,6 +74,28 @@ The configuration step links the official **Gruvbox Rainbow** preset to `~/.conf
 
 If Starship is unavailable, the fallback Zsh prompt shows the last two parts of your current directory. Its prompt mark turns red when a command fails. Setup adds one source line to your interactive `.zshrc` and respects an existing custom prompt. A fresh shell gets tab completion and a persistent history of 10,000 entries.
 
+Open a new Kitty window or run `exec zsh` to load the shortcuts. Try typing `echo one two` and pressing **Ctrl+Left** to move back to `two`.
+
+| Zsh shortcut | Action |
+| --- | --- |
+| Ctrl+Left / Ctrl+Right | Move backward or forward by word |
+| Ctrl+Backspace / Ctrl+Delete | Delete the previous or next word |
+| Home / End | Jump to the beginning or end of the line |
+| Up / Down | Search history by the text before the cursor, or browse all history on an empty line |
+| Tab / Shift+Tab | Complete or cycle forward through matches, or cycle backward |
+| Right arrow at the end of the line | Accept the autosuggestion |
+| Ctrl+R | Search history with fzf |
+| Ctrl+T | Select files or directories with fzf and insert their paths |
+| Alt+C | Select a directory with fzf and enter it |
+
+Zsh highlights commands as you type. Tab uses extra definitions from zsh-completions, tries case-insensitive matches if exact matching fails, and lets you navigate the menu with arrow keys. New history configurations share timestamped commands across sessions and suppress duplicates during search and saving. Avoid typing secrets into commands.
+
+Zoxide learns directories as you visit them. After visiting the checkout, try `z hyprArch` from another directory or `zi` for an interactive picker. An existing `z` alias or function takes precedence.
+
+On an older checkout with the Zsh config already linked, install the tools with `sudo pacman -Syu --needed zsh-autosuggestions zsh-syntax-highlighting zsh-completions fzf zoxide`, then open a new Kitty window.
+
+Kitty sends Ctrl+Backspace as Ctrl+H, so both delete the previous word. Personal bindings in `.zshrc` after the setup source line take precedence.
+
 Type **`y`** to browse folders in Yazi, or **`y ~/Downloads`** to start somewhere specific. Press **`q`** to return to Zsh in the folder you were browsing. Press **`Q`** to keep your original shell directory. Open a new Zsh terminal after setup to try it. [Yazi’s shell integration](https://yazi-rs.github.io/docs/quick-start/#shell-wrapper)
 
 Use one package name per line. Blank lines and lines starting with `#` are ignored. The installer uses `--needed` to skip installed, up-to-date packages. An empty AUR list skips the AUR install entirely. With entries in the list, setup uses your existing `yay` or builds `yay-bin` with `makepkg -si` as your regular user. Respond to the package review and installation prompts. If setup stops, it prints the block name and the command to rerun after resolving the error.
@@ -141,7 +165,9 @@ Press **Super+L** or choose **Lock** from the Waybar power menu to lock the sess
 
 ### Window and workspace shortcuts
 
-Press **Super+/** to search the running session’s shortcuts by key or action. **Esc** closes the guide. It reads `hyprctl -j binds` each time, following HyDE’s shortcut hint with Rofi as the search menu. [HyDE shortcut helper](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/keybinds/hint-hyprland.py)
+Press **Super+/** to search the [shortcut guide](docs/shortcuts.md) by tool, key or action. Rofi uses the launcher’s Gruvbox Retro palette and a wider list for descriptions. In Zsh, `shortcuts` opens the same list in fzf. Both guides are read-only. **Esc** closes them.
+
+Both menus read `hyprctl -j binds` each time and add the application shortcuts from [shortcuts.tsv](configs/hypr/shortcuts.tsv). An asterisk marks an app default. Outside Hyprland the menus still show application entries. The Markdown guide includes the repo’s desktop defaults. After editing bindings or the table, regenerate it with `nvim --headless -u NONE -l scripts/shortcuts.lua`. The live lookup adapts HyDE’s shortcut hint. [HyDE shortcut helper](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/keybinds/hint-hyprland.py)
 
 Use **Super+Shift+E** to find a file in Rofi. **Super+Arrow** focuses a neighboring window. **Super+Shift+Arrow** resizes the focused window in 30-pixel steps. **Super+Ctrl+Shift+Arrow** moves a tiled window in that direction or nudges a floating window by 30 pixels.
 

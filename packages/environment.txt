@@ -30,6 +30,10 @@ gcr-4
 
 # Development and terminal tools
 zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
+zsh-completions
+zoxide
 starship
 podman
 podman-compose
