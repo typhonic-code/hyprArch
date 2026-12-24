@@ -41,8 +41,10 @@ The default run has eight numbered blocks. Run `./setup.sh --help` to see the in
 4. Enable NetworkManager and the BlueZ Bluetooth service.
 5. Install your personal applications and tools.
 6. Set Zsh as your login shell.
-7. Install the packages in your AUR list.
-8. Install KVM virtualization tools, enable libvirt, and start its default NAT network.
+7. Install KVM virtualization tools, enable libvirt, and start its default NAT network.
+8. Install the packages in your AUR list.
+
+With `--nvidia`, NVIDIA installation runs between KVM and AUR. If building `yay` or installing an AUR package fails, setup reports the error after the earlier stages have completed.
 
 Edit the package lists to choose what each section installs.
 
@@ -167,7 +169,7 @@ Try **Super+T** to open Kitty, **Super+Shift+2** to take it to workspace 2, then
 
 Use **Super+Shift+S** to move the focused window to the scratchpad and follow it. Use **Super+Alt+S** to send it there and stay on your current workspace. Press **Super+S** on any workspace to show or hide the scratchpad. [HyDE’s scratchpad bindings](https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.local/share/hypr/lua/key_binds.lua#L344-L350)
 
-The eye beside the Waybar tray turns red for unread incoming TCP activity. It checks local listening ports every second and ignores loopback peers. Hover until the tooltip opens to see the endpoints and acknowledge the activity. The eye turns blue and stays blue for those connections. A new connection turns it red again. A closed connection stays unread until you hover or restart Waybar. Gray indicates the monitor is unavailable. Very brief connections can escape detection between checks.
+The eye beside the Waybar tray turns red for unread incoming TCP activity. It checks local listening ports every second and ignores loopback peers. Hover until the tooltip opens to see the endpoints and acknowledge the activity. The eye turns blue and stays blue for those connections. A new connection turns it red again. Closed connections still count as unread until you hover or restart Waybar. The tooltip lists all active connections separately and retains up to 100 recent records across unread and last acknowledged activity. It shows how many older records were omitted. Gray indicates the monitor is unavailable. Very brief connections can escape detection between checks.
 
 ### Displays and brightness
 

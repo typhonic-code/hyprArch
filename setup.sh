@@ -247,9 +247,6 @@ else
     printf '  Zsh is unavailable. Current shell for %s: %s\n' "$desktop_user" "$login_shell"
 fi
 
-step "AUR packages" "Installing the environment's AUR packages with yay."
-install_list packages/environment-aur.txt yay -S
-
 step "KVM virtualization" "Installing QEMU and configuring the system libvirt connection and default NAT network."
 install_list packages/kvm.txt sudo pacman -S
 sudo systemctl enable --now libvirtd.service
@@ -287,5 +284,9 @@ if [[ $with_nvidia == true ]]; then
     step "NVIDIA driver and compute" "Installing nvidia-open, nvidia-utils, CUDA, cuDNN, the Ollama CUDA backend, and the NVIDIA Container Toolkit."
     install_list packages/nvidia.txt sudo pacman -S
 fi
+
+step "AUR packages" "Installing the environment's AUR packages with yay."
+install_list packages/environment-aur.txt yay -S
+
 printf '\nSetup complete. Reboot and select Hyprland in SDDM.\n'
 printf '  Super+T  Terminal    Super+A  Applications    Super+L  Lock\n'

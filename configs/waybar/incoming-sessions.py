@@ -5,7 +5,10 @@ import select
 import time
 import socket
 import sys
+from collections import deque
 from pathlib import Path
+
+HISTORY_LIMIT = 100
 
 
 def endpoint(field):
@@ -59,11 +62,20 @@ def sessions():
     return sorted(active), sorted(recent)
 
 
+def history_section(title, history, start, end):
+    """Render the events in (start, end], including a count for evicted rows."""
+    rows = [row for number, row in history if start < number <= end]
+    omitted = end - start - len(rows)
+    if omitted:
+        rows.insert(0, f"{omitted} older record(s) omitted")
+    return "\n".join([title, *rows])
+
+
 def monitor():
     previous = set()
-    unread = {}
-    viewed = []
+    history = deque(maxlen=HISTORY_LIMIT)
     generation = 0
+    previous_ack = 0
     acknowledged = 0
     while True:
         try:
@@ -71,21 +83,17 @@ def monitor():
             visible = set(active + recent)
             for peer in sorted(visible - previous):
                 generation += 1
-                unread[peer] = (generation, time.strftime("%H:%M:%S"))
+                history.append((generation, f"{time.strftime('%H:%M:%S')}  {peer}"))
             previous = visible
-            seen = [peer for peer, (number, _) in unread.items() if number <= acknowledged]
-            if seen:
-                viewed = [f"{unread.pop(peer)[1]}  {peer}" for peer in seen]
             sections = []
             if active:
                 sections.append("Active incoming TCP sessions\n" + "\n".join(active))
-            history = [f"{stamp}  {peer}" for peer, (_, stamp) in unread.items()]
-            if history:
-                sections.append("Unread activity\n" + "\n".join(history))
-            if viewed:
-                sections.append("Last acknowledged\n" + "\n".join(viewed))
+            if generation > acknowledged:
+                sections.append(history_section("Unread activity", history, acknowledged, generation))
+            if acknowledged > previous_ack:
+                sections.append(history_section("Last acknowledged", history, previous_ack, acknowledged))
             tooltip = "\n\n".join(sections) or "No incoming TCP sessions"
-            state = "active" if unread else "idle"
+            state = "active" if generation > acknowledged else "idle"
         except OSError as error:
             state = "unavailable"
             tooltip = f"Cannot read TCP sessions: {error.strerror}"
@@ -96,7 +104,10 @@ def monitor():
             reply = sys.stdin.readline()
             if not reply:
                 return
-            acknowledged = int(reply)
+            # A hover can refer to an older tooltip while new activity arrives.
+            number = int(reply)
+            if acknowledged < number <= generation:
+                previous_ack, acknowledged = acknowledged, number
 
 
 if __name__ == "__main__":

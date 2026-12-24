@@ -88,22 +88,9 @@
             "reboot-firmware": "systemctl reboot --firmware-setup"
         }
     },
-    "backlight": {
-        "format": " {percent}%",
-        "on-click": "nwg-displays",
-        "on-scroll-up": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/brightness.sh\" up",
-        "on-scroll-down": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/brightness.sh\" down"
-    },
     "tray": {"spacing": 5, "icon-size": 16},
     "cffi/incoming-sessions": {
         "module_path": "/usr/local/lib/hyprarch/waybar-incoming-eye.so"
-    },
-    "network": {
-        "format-ethernet": "",
-        "format-wifi": "",
-        "format-disconnected": "Offline",
-        "tooltip-format": "{ifname} {ipaddr}\nClick to edit connections",
-        "on-click": "nm-connection-editor"
     },
     "pulseaudio": {
         "format": " {volume}%",
