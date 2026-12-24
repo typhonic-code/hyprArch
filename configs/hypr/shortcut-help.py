@@ -70,7 +70,7 @@ def main():
         command = ["fzf", "--layout=reverse", "--prompt", prompt + " > ",
                    "--header", legend, "--query", query]
     else:
-        command = ["rofi", "-dmenu", "-no-custom", "-p", prompt, "-mesg", legend,
+        command = ["rofi", "-dmenu", "-i", "-no-custom", "-p", prompt, "-mesg", legend,
                    "-filter", query, "-theme-str", GUIDE_LAYOUT]
     try:
         result = subprocess.run(command, input="\n".join(lines) + "\n", text=True,

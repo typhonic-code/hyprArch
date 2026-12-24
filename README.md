@@ -165,7 +165,7 @@ Press **Super+L** or choose **Lock** from the Waybar power menu to lock the sess
 
 ### Window and workspace shortcuts
 
-Press **Super+/** to search the [shortcut guide](docs/shortcuts.md) by tool, key or action. Rofi uses the launcher’s Gruvbox Retro palette and a wider list for descriptions. In Zsh, `shortcuts` opens the same list in fzf. Both guides are read-only. **Esc** closes them.
+Press **Super+/** to search the [shortcut guide](docs/shortcuts.md) by tool, key or action. Rofi ignores case, so `yazi` and `Yazi` find the same shortcuts. The guide uses the launcher’s Gruvbox Retro palette and a wider list for descriptions. In Zsh, `shortcuts` opens the same list in fzf. Both guides are read-only. **Esc** closes them.
 
 Both menus read `hyprctl -j binds` each time and add the application shortcuts from [shortcuts.tsv](configs/hypr/shortcuts.tsv). An asterisk marks an app default. Outside Hyprland the menus still show application entries. The Markdown guide includes the repo’s desktop defaults. After editing bindings or the table, regenerate it with `nvim --headless -u NONE -l scripts/shortcuts.lua`. The live lookup adapts HyDE’s shortcut hint. [HyDE shortcut helper](https://github.com/HyDE-Project/HyDE/blob/cc82455/Configs/.local/lib/hyde/keybinds/hint-hyprland.py)
 
